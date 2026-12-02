@@ -56,6 +56,7 @@ export const resonanceDigital: Project = {
   description: 'The website for Resonance Digital LLP, showcasing its products, services and work.',
   stack: ['React', 'TypeScript', 'Vite', 'Tailwind'],
   github: 'https://github.com/Maddy2437/Resonance_website',
+  demo: "https://resonancedigital.in",
   caseStudy: [
     ['The goal', 'Give visitors a clear place to learn what Resonance Digital offers and explore its work.'],
     ['The website', 'The site brings the company’s products and services together in a responsive React interface, with a contact flow for inquiries.'],
