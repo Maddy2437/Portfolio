@@ -9,6 +9,7 @@ import { navigation, type OpenPanel } from './config/portfolio';
 import { Navbar } from './components/Navbar/Navbar';
 import { Achievements } from './components/Achievements/Achievements';
 import { TechnicalSkills } from './components/TechnicalSkills/TechnicalSkills';
+import { Hobbies } from './components/Hobbies/Hobbies';
 import { Hero } from './components/Hero/Hero';
 
 export default function App() {
@@ -26,8 +27,9 @@ export default function App() {
   const origin = about ? 'about' : 'home';
   const projectsRoute = base === 'projects' || section === 'projects';
   const skillsRoute = base === 'technical-skills' || section === 'technical-skills';
-  const achievementsRoute = base === 'achievements' || section === 'achievements';
-  const panel = navigation.filter(label => label !== 'Projects' && label !== 'Technical Skills' && label !== 'Achievements').find(label => slug(label) === section);
+  const achievementsRoute = base === 'achievements' || section === 'achievements' || section === 'leadership';
+  const hobbiesRoute = base === 'hobbies';
+  const panel = navigation.filter(label => label !== 'Projects' && label !== 'Technical Skills' && label !== 'Achievements' && label !== 'Hobbies').find(label => slug(label) === section);
   const project = projectsRoute ? findProject(base === 'projects' ? section : item) : undefined;
   const page = project ? 'project/' + project.id : 'portfolio';
 
@@ -37,13 +39,14 @@ export default function App() {
     else if (base === 'real-world-projects' || projectsRoute) document.getElementById(base === 'real-world-projects' ? base : 'projects')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (skillsRoute) document.getElementById('technical-skills')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (achievementsRoute) document.getElementById('achievements')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+    else if (hobbiesRoute) document.getElementById('hobbies')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (!section) document.getElementById(about ? 'about-top' : 'intro')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
   }
   useEffect(positionPage, [hash, reduced]);
   const openPanel: OpenPanel = (next, opener) => {
     trigger.current = opener;
-    const target = next === 'About Me' ? 'about' : next === 'Projects' ? 'projects' : next === 'Technical Skills' || next === 'Achievements' ? slug(next) : origin + '/' + slug(next);
-    if (location.hash === '#' + target && (target === 'about' || target === 'projects' || target === 'technical-skills' || target === 'achievements')) positionPage();
+    const target = next === 'About Me' ? 'about' : next === 'Projects' ? 'projects' : next === 'Technical Skills' || next === 'Achievements' || next === 'Hobbies' ? slug(next) : origin + '/' + slug(next);
+    if (location.hash === '#' + target && (target === 'about' || target === 'projects' || target === 'technical-skills' || target === 'achievements' || target === 'hobbies')) positionPage();
     location.hash = target;
   };
   function closePanel() {
@@ -51,14 +54,14 @@ export default function App() {
     trigger.current?.focus();
   }
   return <div className="portfolio">
-    {!project && <Navbar openPanel={openPanel} projectsActive={projectsRoute || base === 'real-world-projects'} skillsActive={skillsRoute} achievementsActive={achievementsRoute} />}
+    {!project && <Navbar openPanel={openPanel} projectsActive={projectsRoute || base === 'real-world-projects'} skillsActive={skillsRoute} achievementsActive={achievementsRoute} hobbiesActive={hobbiesRoute} />}
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={page} initial={{ opacity: reduced ? 1 : .55, x: reduced ? 0 : about ? 8 : -8, scale: reduced ? 1 : .998 }}
         animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : -5 }}
         transition={{ duration: reduced ? 0 : .18 }} onAnimationComplete={positionPage}>
         {project ? <ProjectDetail project={project} /> : <>
           <a className="skip-link" href="#intro">Skip to introduction</a>
-          <main><Hero openPanel={openPanel} /><About /><Projects /><TechnicalSkills /><Achievements /></main>
+          <main><Hero openPanel={openPanel} /><About /><Projects /><TechnicalSkills /><Achievements /><Hobbies /></main>
         </>}
       </motion.div>
     </AnimatePresence>

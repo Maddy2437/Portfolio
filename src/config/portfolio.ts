@@ -14,7 +14,7 @@ export const workUrl = links.github + '?tab=repositories';
 export const contactUrl = 'mailto:' + links.email;
 
 export const navigation = [
-  'About Me', 'Projects', 'Leadership', 'Technical Skills', 'Achievements', 'Contact',
+  'About Me', 'Projects', 'Technical Skills', 'Achievements', 'Hobbies', 'Contact',
 ] as const;
 
 export type PortfolioPanel = typeof navigation[number];

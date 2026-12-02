@@ -1,0 +1,64 @@
+.hobbies {
+  --hobby-green: var(--emerald, #00e6a0);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: var(--nav-height);
+  padding: clamp(3.25rem, 5vw, 6rem) 6% clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid #154035;
+  background: radial-gradient(ellipse at 50% 105%, #064532 0%, transparent 43%), #03110e;
+}
+.hobbies::before, .hobbies::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 41rem;
+  height: 20rem;
+  border-radius: 50%;
+  border: 1px solid #107b5e;
+  box-shadow: 0 0 2rem #00e6a026, inset 0 0 2rem #00e6a016;
+}
+.hobbies::before { inset: -15rem auto auto -25rem; transform: rotate(-35deg); }
+.hobbies::after { inset: auto -23rem -15rem auto; transform: rotate(-28deg); }
+.hobbies-heading { max-width: 60rem; text-align: center; margin: 0 auto clamp(2rem, 3.5vw, 4rem); }
+.hobbies-kicker { display: flex; justify-content: center; align-items: center; gap: clamp(.65rem, 2vw, 2rem); color: var(--hobby-green); font-size: clamp(.75rem, 1.2vw, 1.1rem); font-weight: 700; letter-spacing: .13em; }
+.hobbies-kicker::before, .hobbies-kicker::after { content: ''; width: clamp(1rem, 4vw, 4.5rem); height: 1px; background: currentColor; }
+.hobbies-heading h2 { margin: .8rem 0 .65rem; font-size: clamp(2.15rem, 4.35vw, 4.75rem); line-height: 1.05; letter-spacing: -.035em; }
+.hobbies-heading em { color: var(--hobby-green); font-style: normal; }
+.hobbies-heading p:last-child { max-width: 59ch; margin-inline: auto; color: #c0cec8; font-size: clamp(1rem, 1.45vw, 1.45rem); line-height: 1.5; }
+.hobbies-layout { display: grid; grid-template-columns: 1fr minmax(0, 1.03fr) 1fr; grid-template-areas: 'left cube right'; align-items: center; gap: clamp(1rem, 2vw, 2.5rem); max-width: 93rem; margin-inline: auto; }
+.hobby-column { align-self: stretch; display: flex; flex-direction: column; justify-content: space-evenly; gap: .95rem; margin: 0; padding: 0; list-style: none; }
+.hobby-column--left { grid-area: left; }
+.hobby-column--right { grid-area: right; }
+.hobby-card { position: relative; display: grid; align-items: center; flex: 0 1 auto; min-height: clamp(5.5rem, 7vw, 7.25rem); padding: .8rem clamp(1rem, 2.5vw, 3.1rem); border: 1px solid #198f6d; border-radius: 3.75rem; background: #051a14; box-shadow: inset 0 0 1rem #00e6a016; transition: border-color .2s, background .2s, box-shadow .2s; }
+.hobby-card:hover { border-color: var(--hobby-green); background: #09251b; box-shadow: 0 0 1rem #00e6a02a; }
+.hobby-card::after { content: ''; position: absolute; z-index: -1; width: clamp(1.2rem, 4vw, 4rem); height: .9rem; top: 50%; border-top: 1px solid #44d9b0; border-radius: 55%; box-shadow: 0 -5px 11px -7px #00ffba; pointer-events: none; }
+.hobby-column--left .hobby-card::after { left: 99%; transform: rotate(12deg); }
+.hobby-column--right .hobby-card::after { right: 99%; transform: rotate(-12deg); }
+.hobby-card h3 { margin: 0 0 .25rem; line-height: 1.12; font-size: clamp(1.11rem, 1.6vw, 1.75rem); }
+.hobby-card p { color: #cedbd5; line-height: 1.38; font-size: clamp(.89rem, 1.15vw, 1.16rem); }
+.hobby-orbit { grid-area: cube; position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; border: 1px solid #05d5a1; box-shadow: 0 0 2.8rem #00e6a026, inset 0 0 2rem #00e6a017; background: radial-gradient(ellipse at 50% 78%, #07523b, #03100d 68%); container-type: inline-size; }
+.hobby-orbit::after { content: ''; position: absolute; inset: 3%; border: 1px dashed #37e2b549; border-radius: 50%; animation: hobby-orbit-spin 85s linear infinite; pointer-events: none; }
+.hobby-cube-float { animation: hobby-cube-float 6s ease-in-out infinite; margin-top: 3%; }
+.hobby-cube { --edge: 40cqw; width: var(--edge); height: var(--edge); position: relative; transform-style: preserve-3d; transform: rotateX(-30deg) rotateY(-40deg); }
+.hobby-cube-face { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); gap: 1cqw; padding: 1cqw; background: #06100d; border-radius: 1.3cqw; backface-visibility: hidden; }
+.hobby-cube-face span { border-radius: 1cqw; background: linear-gradient(140deg,var(--tile-light),var(--tile-dark)); box-shadow: inset 0 1px 1px #ffffff82, inset -1px -2px 2px #0006; }
+.hobby-cube-face--left { --tile-light: #2f9367; --tile-dark: #0a3c29; transform: translateZ(calc(var(--edge) / 2)); }
+.hobby-cube-face--right { --tile-light: #fe5543; --tile-dark: #a90916; transform: rotateY(90deg) translateZ(calc(var(--edge) / 2)); }
+.hobby-cube-face--top { --tile-light: #86ffd7; --tile-dark: #03bd8b; transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); }
+@keyframes hobby-cube-float { 50% { transform: translateY(-.8rem); } }
+@keyframes hobby-orbit-spin { to { transform: rotate(360deg); } }
+@media (max-width: 850px) {
+  .hobbies-layout { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: 'cube cube' 'left right'; }
+  .hobby-orbit { width: min(65vw, 19rem); justify-self: center; margin-bottom: .75rem; }
+  .hobby-column { justify-content: flex-start; }
+  .hobby-card { border-radius: 1.25rem; }
+  .hobby-card::after { display: none; }
+}
+@media (max-width: 490px) {
+  .hobbies-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: 'cube' 'left' 'right'; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hobby-cube-float, .hobby-orbit::after { animation: none; }
+}
