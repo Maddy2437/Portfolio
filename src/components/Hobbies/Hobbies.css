@@ -8,19 +8,6 @@
   border-top: 1px solid #154035;
   background: radial-gradient(ellipse at 50% 105%, #064532 0%, transparent 43%), #03110e;
 }
-.hobbies::before, .hobbies::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: 41rem;
-  height: 20rem;
-  border-radius: 50%;
-  border: 1px solid #107b5e;
-  box-shadow: 0 0 2rem #00e6a026, inset 0 0 2rem #00e6a016;
-}
-.hobbies::before { inset: -15rem auto auto -25rem; transform: rotate(-35deg); }
-.hobbies::after { inset: auto -23rem -15rem auto; transform: rotate(-28deg); }
 .hobbies-heading { max-width: 60rem; text-align: center; margin: 0 auto clamp(2rem, 3.5vw, 4rem); }
 .hobbies-kicker { display: flex; justify-content: center; align-items: center; gap: clamp(.65rem, 2vw, 2rem); color: var(--hobby-green); font-size: clamp(.75rem, 1.2vw, 1.1rem); font-weight: 700; letter-spacing: .13em; }
 .hobbies-kicker::before, .hobbies-kicker::after { content: ''; width: clamp(1rem, 4vw, 4.5rem); height: 1px; background: currentColor; }
@@ -44,9 +31,9 @@
 .hobby-cube { --edge: 40cqw; width: var(--edge); height: var(--edge); position: relative; transform-style: preserve-3d; transform: rotateX(-30deg) rotateY(-40deg); }
 .hobby-cube-face { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); gap: 1cqw; padding: 1cqw; background: #06100d; border-radius: 1.3cqw; backface-visibility: hidden; }
 .hobby-cube-face span { border-radius: 1cqw; background: linear-gradient(140deg,var(--tile-light),var(--tile-dark)); box-shadow: inset 0 1px 1px #ffffff82, inset -1px -2px 2px #0006; }
-.hobby-cube-face--left { --tile-light: #2f9367; --tile-dark: #0a3c29; transform: translateZ(calc(var(--edge) / 2)); }
+.hobby-cube-face--left { --tile-light: #42d486; --tile-dark: #116637; transform: translateZ(calc(var(--edge) / 2)); }
 .hobby-cube-face--right { --tile-light: #fe5543; --tile-dark: #a90916; transform: rotateY(90deg) translateZ(calc(var(--edge) / 2)); }
-.hobby-cube-face--top { --tile-light: #86ffd7; --tile-dark: #03bd8b; transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); }
+.hobby-cube-face--top { --tile-light: #fff79a; --tile-dark: #eeb817; transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); }
 @keyframes hobby-cube-float { 50% { transform: translateY(-.8rem); } }
 @keyframes hobby-orbit-spin { to { transform: rotate(360deg); } }
 @media (max-width: 850px) {
@@ -90,9 +77,11 @@
 }
 .hobby-cube { --edge: 42cqw; }
 .hobby-connections { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #72ffda; stroke-width: 2; filter: drop-shadow(0 0 5px #00e6a0); pointer-events: none; }
-.hobby-landscape { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: clamp(8.5rem, 14vw, 15rem); pointer-events: none; }
-.hobby-waves path { fill: none; stroke: #37edb7; stroke-width: 1; opacity: .34; }
-.hobby-waves path:first-child { opacity: .85; filter: drop-shadow(0 0 5px #00e6a0); }
+/* Keep the supplied artwork behind the content, aligned to both section edges. */
+.hobby-background { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+@media (max-width: 850px) {
+  .hobby-background { inset: auto 0 0; height: auto; object-fit: contain; }
+}
 @media (min-width: 851px) {
   .hobby-column--left .hobby-card:is(:first-child,:last-child) { transform: translateX(12%); }
   .hobby-column--right .hobby-card:is(:first-child,:last-child) { transform: translateX(-12%); }
