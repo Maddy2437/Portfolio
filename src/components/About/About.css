@@ -47,3 +47,29 @@
 .about-actions svg,.about-card .corner-arrow svg { width:.85em; height:.85em; margin:0; }
 
 #about-top, #beyond { scroll-margin-top: var(--nav-height); }
+
+.about-card-slot, .about-card-slide { display:grid; min-width:0; }
+.about-card-slot[data-entering] { overflow:clip; }
+.about-card-slot:focus-within { overflow:visible; }
+.about-card-slot:focus-within .about-card-slide { opacity:1 !important; transform:none !important; }
+
+.about-typing { position:relative; }
+.about-typing[data-pending] .about-typing-copy { opacity:0; }
+.about-typing-visual { position:absolute; inset:0; pointer-events:none; }
+.about-typing-visual span::after {
+  content:'';
+  position:absolute;
+  width:1px;
+  height:1em;
+  margin:.2em 0 0 .12em;
+  background:var(--mint);
+  animation:about-cursor-blink .75s step-end infinite;
+}
+@keyframes about-cursor-blink { 50% { opacity:0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-intro .portrait-stage, .about-card-slide { opacity:1 !important; transform:none !important; }
+  .about-card-slot[data-entering] { overflow:visible; }
+  .about-typing[data-pending] .about-typing-copy { opacity:1; }
+  .about-typing-visual { display:none; }
+}

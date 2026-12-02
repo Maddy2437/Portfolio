@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { AboutCardEntrance, AboutIntroduction, portraitEntrance, useAboutEntrance } from './AboutEntrance';
 import './About.css';
 
 const passions = [
@@ -35,6 +36,9 @@ export const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, 
 
 export function About() {
   const reduced = useReducedMotion();
+  const intro = useAboutEntrance('intro', reduced);
+  const passion = useAboutEntrance('passions', reduced);
+  const principle = useAboutEntrance('principles', reduced);
   function reveal(delay = 0) {
     return {
       initial: reduced ? false as const : { opacity: .65, y: 8 },
@@ -44,27 +48,37 @@ export function About() {
     };
   }
   return <section className="about-page" id="about-top" aria-label="About me">
-    <section className="about-intro about-band">
-      <motion.div {...reveal()}><Label number="01">ABOUT ME</Label>
+    <section className="about-intro about-band" ref={intro.ref}>
+      <div><Label number="01">ABOUT ME</Label>
         <h1>A little<br /><em>about me.</em></h1>
-        <p className="about-lede">A short introduction about who I am, what I do and what keeps me curious.</p>
+        <AboutIntroduction text="A short introduction about who I am, what I do and what keeps me curious." animate={intro.animate} inView={intro.inView} />
         <div className="about-actions"><a href="#about/beyond">Get to know me ↓</a>
           {resume ? <a href={resume} target="_blank" rel="noreferrer">Resume <Icon name="arrow" /></a> : <button disabled title="Résumé pending">Resume <Icon name="arrow" /></button>}</div>
-      </motion.div>
-      <motion.div className="portrait-stage" {...reveal(.08)}><div className="portrait-frame">
+      </div>
+      <motion.div className="portrait-stage" variants={portraitEntrance}
+        initial={intro.animate ? 'waiting' : false} animate={intro.animate && !intro.inView ? 'waiting' : 'arrived'}><div className="portrait-frame">
         {portrait ? <img src={portrait} alt="Madhav Soni" /> : <span className="portrait-monogram" aria-label="Portrait pending">MS</span>}
       </div></motion.div>
     </section>
-    <section className="about-band about-row" id="beyond">
+    <section className="about-band about-row" id="beyond" ref={passion.ref}>
       <motion.div {...reveal()}><Label number="02">BEYOND THE CODE</Label><h2>What I’m <br /><em>passionate about.</em></h2></motion.div>
-      <div className="passion-grid">{passions.map((card, i) => <motion.a key={card.title} className="about-card passion-card" href={card.href}
-        {...reveal(i*.045)} whileHover={reduced ? undefined : { y: -3 }}>
-        <img src={'/images/passions/' + card.image + '.webp'} alt="" loading="lazy" /><Icon name={card.icon} /><span aria-hidden="true" className="corner-arrow"><Icon name="arrow" /></span>
-        <h3>{card.title}</h3><p>{card.copy}</p></motion.a>)}</div>
+      <div className="passion-grid">{passions.map((card, i) => (
+        <AboutCardEntrance key={card.title} index={i} animate={passion.animate} inView={passion.inView}>
+          <a className="about-card passion-card" href={card.href}>
+            <img src={'/images/passions/' + card.image + '.webp'} alt="" loading="lazy" /><Icon name={card.icon} /><span aria-hidden="true" className="corner-arrow"><Icon name="arrow" /></span>
+            <h3>{card.title}</h3><p>{card.copy}</p>
+          </a>
+        </AboutCardEntrance>
+      ))}</div>
     </section>
-    <section className="about-band about-row"><motion.div {...reveal()}><Label number="03">WHAT DRIVES ME</Label><h2>My <br /><em>principles.</em></h2></motion.div>
-      <div className="principle-grid">{principles.map((card,i) => <motion.article key={card.title} className="about-card" {...reveal(i*.05)}>
-        <Icon name={card.icon} /><h3>{card.title}</h3><p>{card.copy}<br />{card.detail}</p></motion.article>)}</div>
+    <section className="about-band about-row" ref={principle.ref}><motion.div {...reveal()}><Label number="03">WHAT DRIVES ME</Label><h2>My <br /><em>principles.</em></h2></motion.div>
+      <div className="principle-grid">{principles.map((card, i) => (
+        <AboutCardEntrance key={card.title} index={i} animate={principle.animate} inView={principle.inView}>
+          <article className="about-card">
+            <Icon name={card.icon} /><h3>{card.title}</h3><p>{card.copy}<br />{card.detail}</p>
+          </article>
+        </AboutCardEntrance>
+      ))}</div>
     </section>
     <section className="about-band about-closing"><Label number="04">ABOUT ME</Label>
       <motion.blockquote {...reveal()}><b aria-hidden="true">//</b><p>A curious builder, problem solver and an engineering student who enjoys turning ideas into <strong>real and impactful solutions.</strong></p></motion.blockquote>
