@@ -47,7 +47,7 @@ export function Navbar({ openPanel, activePanel }: { openPanel: OpenPanel; activ
       <div className={'nav-panel' + (menuOpen ? ' is-open' : '')}>
         <nav id="navigation" className="nav-links" aria-label="Main">
           {navigation.map(panel => (
-            <button className={['nav-item', panel === 'Hobbies' && 'nav-item--mobile', panel === 'Contact' && 'nav-item--contact'].filter(Boolean).join(' ')} type="button" key={panel}
+            <button className={'nav-item' + (panel === 'Contact' ? ' nav-item--contact' : '')} type="button" key={panel}
               aria-current={panel === activePanel ? 'location' : undefined}
               onClick={event => {
                 dismiss();

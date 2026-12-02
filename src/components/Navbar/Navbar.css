@@ -44,7 +44,7 @@
 .monogram:hover img, .monogram:focus-visible img { filter: brightness(1.18); }
 .nav-panel {
   align-self: flex-start;
-  width: min(66vw, 75rem);
+  width: min(78vw, 82rem);
   height: calc(100% - 14px);
   margin-top: 4px;
 }
@@ -76,7 +76,7 @@
 }
 .nav-item:hover, .nav-item:focus-visible { color: #a7ffdd; }
 .nav-item[aria-current]::after, .nav-item:hover::after, .nav-item:focus-visible::after { opacity: 1; }
-.menu-toggle, .nav-item--mobile { display: none; }
+.menu-toggle { display: none; }
 @media (max-width: 900px) {
   .portfolio-navbar { padding-inline: var(--gutter); }
   .portfolio-navbar::after { inset: auto 0 0; background: var(--line); }
