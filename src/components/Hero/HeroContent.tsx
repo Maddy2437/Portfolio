@@ -1,36 +1,42 @@
-import { m, useReducedMotion } from 'framer-motion';
-import { TypedName } from './TypedName';
+import { useCallback, useState, useSyncExternalStore } from 'react';
+import { ParticleName } from './ParticleName';
 import type { OpenPanel } from '../../config/portfolio';
 import { Button } from '../UI/Button';
 import { SocialLinks } from '../UI/SocialLinks';
 
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function watchMotionPreference(onChange: () => void) {
+  motionPreference.addEventListener('change', onChange);
+  return () => motionPreference.removeEventListener('change', onChange);
+}
+
 export function HeroContent({ openPanel }: { openPanel: OpenPanel }) {
-  const reduced = useReducedMotion();
-  function entrance(delay: number) {
-    return {
-      initial: reduced ? false as const : { opacity: 0.85, y: 8 },
-      animate: { opacity: 1, y: 0 },
-      transition: { delay: reduced ? 0 : delay, duration: reduced ? 0 : 0.44 },
-    };
-  }
+  const reducedMotion = useSyncExternalStore(watchMotionPreference, () => motionPreference.matches);
+  const [assembled, setAssembled] = useState(false);
+  const onAssembled = useCallback(() => setAssembled(true), []);
+  const revealed = reducedMotion || assembled;
+
   return (
     <div className="hero-content">
-      <TypedName />
-      <m.p {...entrance(.68)} className="affiliation">BITS Pilani, Goa Campus</m.p>
-      <m.p {...entrance(.86)} className="tagline">
-        Building at the intersection of<br />
-        <strong>code</strong>, <strong>systems</strong> and <strong>intelligence</strong>.
-      </m.p>
-      <div className="hero-actions">
-        <m.div {...entrance(1.06)}><Button variant="primary" opensDialog={false} onClick={event => openPanel('Projects', event.currentTarget)}>
-          Explore my work
-          <svg viewBox="0 0 24 16" fill="none" aria-hidden="true">
-            <path d="M2 8h19m-7-6 7 6-7 6" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-        </Button></m.div>
-        <m.div {...entrance(1.18)}><Button variant="secondary" onClick={event => openPanel('Contact', event.currentTarget)}>Get in touch</Button></m.div>
+      <ParticleName reducedMotion={reducedMotion} onAssembled={onAssembled} />
+      <div className="hero-details" data-revealed={revealed} inert={!revealed}>
+        <p className="hero-identity hero-reveal">
+          <span>Developer</span> <span>Problem Solver</span> <span>Tech Enthusiast</span>
+        </p>
+        <p className="hero-intro hero-reveal">
+          I’m a computer science student at BITS Pilani, Goa Campus. I build software and explore how systems and machine learning work under the hood.
+        </p>
+        <div className="hero-actions">
+          <div className="hero-reveal"><Button variant="primary" opensDialog={false} onClick={event => openPanel('Projects', event.currentTarget)}>
+            Explore My Work
+          </Button></div>
+          <div className="hero-reveal"><Button variant="secondary" opensDialog={false} onClick={event => openPanel('Contact', event.currentTarget)}>
+            Get In Touch
+          </Button></div>
+        </div>
+        <div className="hero-socials hero-reveal"><SocialLinks /></div>
       </div>
-      <m.div {...entrance(1.3)}><SocialLinks /></m.div>
     </div>
   );
 }

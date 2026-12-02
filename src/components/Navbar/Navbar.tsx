@@ -1,9 +1,9 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
-import { navigation, type OpenPanel } from '../../config/portfolio';
+import { navigation, type OpenPanel, type PortfolioPanel } from '../../config/portfolio';
 import './Navbar.css';
 
-export function Navbar({ openPanel, projectsActive, skillsActive, achievementsActive, hobbiesActive }: { openPanel: OpenPanel; projectsActive: boolean; skillsActive: boolean; achievementsActive: boolean; hobbiesActive: boolean }) {
+export function Navbar({ openPanel, activePanel }: { openPanel: OpenPanel; activePanel: PortfolioPanel }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -34,7 +34,9 @@ export function Navbar({ openPanel, projectsActive, skillsActive, achievementsAc
     <header ref={headerRef} className="portfolio-navbar" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) dismiss();
     }}>
-      <a href="#intro" className="monogram" aria-label="Madhav Soni home" onClick={dismiss}>M</a>
+      <a href="#intro" className="monogram" aria-label="Madhav Soni home" onClick={dismiss}>
+        <img src="/images/ms-orbit-logo.webp" alt="" width="480" height="270" />
+      </a>
       <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
         aria-expanded={menuOpen} aria-controls="navigation" ref={toggleRef}
         onClick={() => setMenuOpen(!menuOpen)}>
@@ -45,14 +47,13 @@ export function Navbar({ openPanel, projectsActive, skillsActive, achievementsAc
       <div className={'nav-panel' + (menuOpen ? ' is-open' : '')}>
         <nav id="navigation" className="nav-links" aria-label="Main">
           {navigation.map(panel => (
-            <button className="nav-item" type="button" key={panel}
-              aria-current={(panel === 'Projects' && projectsActive) || (panel === 'Technical Skills' && skillsActive) || (panel === 'Achievements' && achievementsActive) || (panel === 'Hobbies' && hobbiesActive) ? 'location' : undefined}
-              aria-haspopup={panel !== 'About Me' && panel !== 'Projects' && panel !== 'Technical Skills' && panel !== 'Achievements' && panel !== 'Hobbies' ? 'dialog' : undefined}
+            <button className={['nav-item', panel === 'Hobbies' && 'nav-item--mobile', panel === 'Contact' && 'nav-item--contact'].filter(Boolean).join(' ')} type="button" key={panel}
+              aria-current={panel === activePanel ? 'location' : undefined}
               onClick={event => {
                 dismiss();
                 openPanel(panel, menuOpen && toggleRef.current ? toggleRef.current : event.currentTarget);
               }}>
-              {panel}
+              {panel === 'Hobbies' ? 'Interests' : panel}
             </button>
           ))}
         </nav>

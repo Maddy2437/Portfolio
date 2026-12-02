@@ -8,7 +8,7 @@ export function Hobbies() {
   const reduced = useReducedMotion();
 
   return <section id="hobbies" className="hobbies" aria-labelledby="hobbies-title">
-    <img className="hobby-background" src={import.meta.env.BASE_URL + 'images/hobbies-border.webp'} width="1670" height="942" alt="" loading="lazy" decoding="async" />
+    <img className="hobby-background" src={import.meta.env.BASE_URL + 'images/hobbies-emerald-horizon.webp'} width="1670" height="941" alt="" loading="lazy" decoding="async" />
     <header className="hobbies-heading">
       <p className="hobbies-kicker">Beyond Academics</p>
       <h2 id="hobbies-title">Interests &amp; <em>Hobbies</em></h2>
