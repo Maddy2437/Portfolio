@@ -62,8 +62,8 @@
   opacity: 0;
   transition: opacity var(--transition);
 }
-.nav-item:hover, .nav-item:focus-visible { color: var(--emerald); }
-.nav-item:hover::after { opacity: .75; }
+.nav-item[aria-current], .nav-item:hover, .nav-item:focus-visible { color: var(--emerald); }
+.nav-item[aria-current]::after, .nav-item:hover::after { opacity: .75; }
 .menu-toggle { display: none; }
 @media (max-width: 900px) {
   .portfolio-navbar { padding-inline: var(--gutter); }

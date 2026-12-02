@@ -22,7 +22,7 @@ export function HeroContent({ openPanel }: { openPanel: OpenPanel }) {
         <strong>code</strong>, <strong>systems</strong> and <strong>intelligence</strong>.
       </m.p>
       <div className="hero-actions">
-        <m.div {...entrance(1.06)}><Button variant="primary" onClick={event => openPanel('Projects', event.currentTarget)}>
+        <m.div {...entrance(1.06)}><Button variant="primary" opensDialog={false} onClick={event => openPanel('Projects', event.currentTarget)}>
           Explore my work
           <svg viewBox="0 0 24 16" fill="none" aria-hidden="true">
             <path d="M2 8h19m-7-6 7 6-7 6" stroke="currentColor" strokeWidth="1.5" />

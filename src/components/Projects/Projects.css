@@ -1,0 +1,55 @@
+.project-showcase {
+  --project-accent: #00e6a0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: var(--nav-height);
+  background: #04100e;
+  border-top: 1px solid #16352c;
+  padding: clamp(2.8rem, 4vw, 4.8rem) 0 clamp(3.5rem, 6vw, 7rem);
+}
+.project-showcase::before, .project-showcase::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid #008969;
+  border-radius: 50%;
+  box-shadow: 0 -12px 45px #00e6a018, inset 0 10px 45px #00e6a010;
+}
+.project-showcase::before { width: 67vw; height: 48vw; top: 2rem; right: -30vw; transform: rotate(-24deg); }
+.project-showcase::after { width: 42vw; height: 45vw; bottom: -43vw; left: -16vw; }
+.project-showcase-inner { width: min(91%, 95rem); margin-inline: auto; }
+.showcase-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin: 0 3.5% clamp(1.75rem, 2.6vw, 3rem); }
+.showcase-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .18em; }
+.showcase-heading h2 { font-size: clamp(2.5rem, 4vw, 4.6rem); line-height: 1.05; margin: .9rem 0 .75rem; letter-spacing: -.04em; }
+.showcase-heading em { color: #32d99c; font-style: normal; }
+.showcase-heading p:not(.showcase-kicker) { max-width: 34rem; font-size: clamp(1rem, 1.25vw, 1.25rem); color: #b9c2bf; line-height: 1.45; }
+.showcase-all { display: inline-flex; padding: .75rem 1.2rem; border: 1px solid var(--project-accent); border-radius: 100px; white-space: nowrap; }
+.showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 1.7vw, 2rem); }
+.showcase-card { min-width: 0; min-height: clamp(19rem, 20vw, 23rem); position: relative; overflow: clip; isolation: isolate; border: 1px solid #356052; border-radius: 1.25rem; background: radial-gradient(ellipse at 87% 65%, #003323, transparent 59%), #081613; transition: border-color 200ms, box-shadow 200ms; }
+.showcase-card:hover, .showcase-card:focus-within { border-color: #68c9a9; box-shadow: 0 10px 26px #0004; }
+.showcase-copy { position: relative; z-index: 1; width: 49%; padding: clamp(1.1rem, 2.15vw, 2.3rem); padding-right: .1rem; display: grid; justify-items: start; gap: .7rem; }
+.showcase-copy h3 { margin: 0; font-size: clamp(1.35rem, 1.85vw, 2.2rem); letter-spacing: -.025em; line-height: 1.12; }
+.showcase-copy p { line-height: 1.45; color: #c0c9c6; font-size: clamp(.88rem, 1.08vw, 1.12rem); }
+.showcase-icon { display: grid; place-items: center; height: 3rem; min-width: 3rem; padding-inline: .4rem; border: 1px solid #458d77; background: #112821; border-radius: .9rem; color: #88ffdb; font-weight: 700; font-size: 1.55rem; }
+.card--blood .showcase-icon { color: #ff637a; }
+.project-stack { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .15rem 0; }
+.project-stack li { border: 1px solid #305a4e; background: #0c241e; border-radius: 2rem; padding: .23rem .64rem; font-size: .78rem; line-height: 1.3; }
+.showcase-links { display: flex; flex-wrap: wrap; gap: .45rem .95rem; padding-top: .45rem; }
+.showcase-links a { white-space: nowrap; text-decoration: underline; text-underline-offset: .28em; color: var(--project-accent); }
+.showcase-links a + a { color: #a9c5bb; font-size: .86rem; align-self: center; }
+.showcase-art { position: absolute; inset: 0 0 0 44%; }
+.showcase-art .project-preview { position: absolute; inset: 15% -12% -24% 5%; transform: rotate(-7deg) skewX(-13deg); transition: transform 260ms ease; }
+.showcase-art:hover .project-preview, .showcase-card:focus-within .project-preview { transform: translate(-3px, -4px) rotate(-7deg) skewX(-13deg); }
+.showcase-arrow { position: absolute; top: 1.2rem; right: 1rem; display: grid; place-items: center; border: 1px solid #3a6858; background: #061410; width: 2rem; height: 2rem; border-radius: .65rem; }
+.showcase-all:hover, .showcase-links a:hover { color: #fff; background-color: #0c241e; }
+@media (max-width: 1050px) { .showcase-grid { grid-template-columns: 1fr; } .showcase-copy { padding: 1.45rem; } }
+@media (max-width: 530px) {
+  .showcase-heading { align-items: flex-start; flex-direction: column; }
+  .showcase-copy { width: auto; padding: 1.25rem; }
+  .showcase-art { position: relative; display: block; inset: auto; height: 12rem; }
+  .showcase-art .project-preview { inset: 10% -4% -15% 8%; }
+}
+.project-arrow-glyph { font-family: system-ui, sans-serif; }
+.showcase-arrow { font-family: system-ui, sans-serif; }

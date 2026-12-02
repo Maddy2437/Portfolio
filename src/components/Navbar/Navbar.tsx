@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { navigation, type OpenPanel } from '../../config/portfolio';
 import './Navbar.css';
 
-export function Navbar({ openPanel }: { openPanel: OpenPanel }) {
+export function Navbar({ openPanel, projectsActive }: { openPanel: OpenPanel; projectsActive: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -45,7 +45,9 @@ export function Navbar({ openPanel }: { openPanel: OpenPanel }) {
       <div className={'nav-panel' + (menuOpen ? ' is-open' : '')}>
         <nav id="navigation" className="nav-links" aria-label="Main">
           {navigation.map(panel => (
-            <button className="nav-item" type="button" key={panel} aria-haspopup="dialog"
+            <button className="nav-item" type="button" key={panel}
+              aria-current={panel === 'Projects' && projectsActive ? 'location' : undefined}
+              aria-haspopup={panel !== 'About Me' && panel !== 'Projects' ? 'dialog' : undefined}
               onClick={event => {
                 dismiss();
                 openPanel(panel, menuOpen && toggleRef.current ? toggleRef.current : event.currentTarget);

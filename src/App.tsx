@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { About, slug } from './components/About/About';
 import { ProjectDetail } from './components/ProjectDetail/ProjectDetail';
 import { PortfolioDialog } from './components/PortfolioDialog/PortfolioDialog';
-import { panelContent } from './components/PortfolioDialog/panelContent';
+import { Projects } from './components/Projects/Projects';
+import { findProject } from './components/Projects/projects';
 import { navigation, type OpenPanel } from './config/portfolio';
 import { Navbar } from './components/Navbar/Navbar';
 import { Hero } from './components/Hero/Hero';
@@ -21,39 +22,40 @@ export default function App() {
   const [base, section, item] = hash.split('/');
   const about = base === 'about';
   const origin = about ? 'about' : 'home';
-  const panel = navigation.find(label => slug(label) === section);
-  const project = section === 'projects' ? panelContent.Projects.findIndex(entry => slug(entry.heading) === item) : -1;
-  const page = project >= 0 ? 'project/' + item : 'portfolio';
+  const projectsRoute = base === 'projects' || section === 'projects';
+  const panel = navigation.filter(label => label !== 'Projects').find(label => slug(label) === section);
+  const project = projectsRoute ? findProject(base === 'projects' ? section : item) : undefined;
+  const page = project ? 'project/' + project.id : 'portfolio';
 
   function positionPage() {
     if (section === 'beyond') document.getElementById('beyond')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
-    else if (project >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (project) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (projectsRoute) document.getElementById('projects')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (!section) document.getElementById(about ? 'about-top' : 'intro')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
   }
   useEffect(positionPage, [hash, reduced]);
   const openPanel: OpenPanel = (next, opener) => {
     trigger.current = opener;
-    if (next === 'About Me' && location.hash === '#about') {
-      document.getElementById('about-top')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
-    }
-    location.hash = next === 'About Me' ? 'about' : origin + '/' + slug(next);
+    const target = next === 'About Me' ? 'about' : next === 'Projects' ? 'projects' : origin + '/' + slug(next);
+    if (location.hash === '#' + target && (target === 'about' || target === 'projects')) positionPage();
+    location.hash = target;
   };
   function closePanel() {
     location.hash = origin;
     trigger.current?.focus();
   }
   return <div className="portfolio">
-    {project < 0 && <Navbar openPanel={openPanel} />}
+    {!project && <Navbar openPanel={openPanel} projectsActive={projectsRoute} />}
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={page} initial={{ opacity: reduced ? 1 : .55, x: reduced ? 0 : about ? 8 : -8, scale: reduced ? 1 : .998 }}
         animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : -5 }}
         transition={{ duration: reduced ? 0 : .18 }} onAnimationComplete={positionPage}>
-        {project >= 0 ? <ProjectDetail index={project} back={'#' + origin + '/projects'} /> : <>
+        {project ? <ProjectDetail project={project} /> : <>
           <a className="skip-link" href="#intro">Skip to introduction</a>
-          <main><Hero openPanel={openPanel} /><About /></main>
+          <main><Hero openPanel={openPanel} /><About /><Projects /></main>
         </>}
       </motion.div>
     </AnimatePresence>
-    {panel && project < 0 && <PortfolioDialog key={hash} panel={panel} onClose={closePanel} projectBase={'#' + origin + '/projects/'} />}
+    {panel && !project && <PortfolioDialog key={hash} panel={panel} onClose={closePanel} />}
   </div>;
 }

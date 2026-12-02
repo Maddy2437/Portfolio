@@ -1,16 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { contactUrl, links, workUrl, type PortfolioPanel } from '../../config/portfolio';
+import { contactUrl, links, type PortfolioPanel } from '../../config/portfolio';
 import { panelContent } from './panelContent';
-import { slug } from '../About/About';
 import './PortfolioDialog.css';
 
 interface PortfolioDialogProps {
-  panel: PortfolioPanel;
-  projectBase: string;
+  panel: Exclude<PortfolioPanel, 'Projects'>;
   onClose: () => void;
 }
 
-export function PortfolioDialog({ panel, onClose, projectBase }: PortfolioDialogProps) {
+export function PortfolioDialog({ panel, onClose }: PortfolioDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [copyStatus, setCopyStatus] = useState('');
 
@@ -54,16 +52,11 @@ export function PortfolioDialog({ panel, onClose, projectBase }: PortfolioDialog
           <ul className="panel-entries">
             {panelContent[panel].map(entry => (
               <li key={entry.heading}>
-                <h3>{panel === 'Projects' ? <a href={projectBase + slug(entry.heading)}>{entry.heading} ↗</a> : entry.heading}</h3>
+                <h3>{entry.heading}</h3>
                 <p>{entry.detail}</p>
               </li>
             ))}
           </ul>
-        )}
-        {panel === 'Projects' && (
-          <div className="panel-actions">
-            <a href={workUrl} target="_blank" rel="noopener noreferrer">Browse GitHub repositories ↗</a>
-          </div>
         )}
       </div>
     </dialog>
