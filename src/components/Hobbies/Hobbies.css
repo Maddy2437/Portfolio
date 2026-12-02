@@ -48,6 +48,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hobby-cube-float, .hobby-orbit::after { animation: none; }
+  .hobby-card-content { opacity: 1 !important; transform: none !important; }
 }
 
 /* The outer cards tuck inward, following the shape of the central orbit. */
