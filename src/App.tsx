@@ -43,13 +43,14 @@ export default function App() {
     trigger.current?.focus();
   }
   return <div className="portfolio">
+    {project < 0 && <Navbar openPanel={openPanel} />}
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={page} initial={{ opacity: reduced ? 1 : .55, x: reduced ? 0 : about ? 8 : -8, scale: reduced ? 1 : .998 }}
         animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : -5 }}
         transition={{ duration: reduced ? 0 : .18 }} onAnimationComplete={positionPage}>
         {project >= 0 ? <ProjectDetail index={project} back={'#' + origin + '/projects'} /> : <>
           <a className="skip-link" href="#intro">Skip to introduction</a>
-          <Navbar openPanel={openPanel} /><main><Hero openPanel={openPanel} /><About /></main>
+          <main><Hero openPanel={openPanel} /><About /></main>
         </>}
       </motion.div>
     </AnimatePresence>

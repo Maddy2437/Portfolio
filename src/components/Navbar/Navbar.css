@@ -1,6 +1,8 @@
 .navbar {
-  position: absolute;
-  inset: 0 3.6% auto 4.5%;
+  position: fixed;
+  inset: 0 0 auto;
+  padding-inline: 4.5% 3.6%;
+  background: #020b09f5;
   z-index: 3;
   height: var(--nav-height);
   display: flex;
@@ -10,7 +12,7 @@
 .navbar::before {
   content: '';
   position: absolute;
-  inset: auto 0 0 18%;
+  inset: auto 3.6% 0 18%;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--line) 12%);
 }
@@ -64,12 +66,12 @@
 .nav-item:hover::after { opacity: .75; }
 .menu-toggle { display: none; }
 @media (max-width: 900px) {
-  .navbar { inset-inline: var(--gutter); }
+  .navbar { padding-inline: var(--gutter); }
   .navbar::before { left: 0; background: var(--line); }
   .monogram { margin-top: 0; }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; }
   .menu-toggle svg { width: 24px; stroke: var(--white); stroke-width: 1.4; }
-  .nav-panel { display: none; position: absolute; inset: 100% 0 auto; height: auto; background: #03100c; border: 1px solid var(--line); }
+  .nav-panel { display: none; position: absolute; inset: 100% var(--gutter) auto; height: auto; background: #03100c; border: 1px solid var(--line); }
   .nav-panel.is-open { display: block; }
   .nav-links { height: auto; padding: .45rem 1rem; flex-direction: column; gap: 0; }
   .nav-item { width: fit-content; padding: .85rem .25rem; font-size: .76rem; }

@@ -1,5 +1,4 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { navigation } from '../../config/portfolio';
 import './About.css';
 
 const passions = [
@@ -45,15 +44,6 @@ export function About() {
     };
   }
   return <section className="about-page" id="about-top" aria-label="About me">
-    <header className="about-header">
-      <a href="#home" className="about-brand"><b>//</b> Madhav Soni</a>
-      <nav aria-label="Portfolio navigation"><a href="#home">Home</a>{navigation.map(label => {
-        const about = label === 'About Me';
-        return <a key={label} href={about ? '#about' : '#about/' + slug(label)} aria-current={about ? 'page' : undefined}
-          onClick={() => { if (about) document.getElementById('about-top')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' }); }}>
-          {about ? 'About' : label === 'Technical Skills' ? 'Skills' : label}</a>;
-      })}</nav>
-    </header>
     <section className="about-intro about-band">
       <motion.div {...reveal()}><Label number="01">ABOUT ME</Label>
         <h1>A little<br /><em>about me.</em></h1>
