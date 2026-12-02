@@ -4,7 +4,7 @@ import { panelContent } from './panelContent';
 import './PortfolioDialog.css';
 
 interface PortfolioDialogProps {
-  panel: Exclude<PortfolioPanel, 'Projects'>;
+  panel: Exclude<PortfolioPanel, 'Projects' | 'Technical Skills'>;
   onClose: () => void;
 }
 

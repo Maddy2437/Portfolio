@@ -1,0 +1,83 @@
+.technical-skills {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: var(--nav-height);
+  padding: clamp(3rem, 5vw, 5.5rem) 3.4% clamp(2.4rem, 4vw, 4.75rem);
+  color: #f5f7f6;
+  background: radial-gradient(ellipse at 0% 115%, #073a2b, transparent 40%), #03110e;
+  border-top: 1px solid #173a30;
+}
+.technical-skills::before, .technical-skills::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: clamp(12rem, 24vw, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid #047754;
+  border-radius: 50%;
+  background: radial-gradient(circle at 75% 72%, #00775124, transparent 68%);
+  pointer-events: none;
+}
+.technical-skills::before { top: -15rem; left: -12rem; }
+.technical-skills::after { top: -12rem; right: -15rem; }
+.technical-skills-heading { text-align: center; margin: 0 auto clamp(2rem, 3.25vw, 3.7rem); max-width: 65rem; }
+.skills-kicker { text-transform: uppercase; font-size: clamp(.8rem, 1.4vw, 1.35rem); letter-spacing: .1em; color: #acc8be; }
+.skills-kicker span, .technical-skills-heading em { color: #00e6a0; font-style: normal; }
+.technical-skills-heading h2 { margin: .85rem 0; font-size: clamp(2.1rem, 3.75vw, 4.4rem); line-height: 1.1; letter-spacing: -.035em; }
+.technical-skills-heading > p:last-child { margin-inline: auto; max-width: 58ch; color: #aebeb8; line-height: 1.48; font-size: clamp(1rem, 1.45vw, 1.55rem); }
+.skill-tracks, .skill-controls { max-width: 108rem; margin-inline: auto; }
+.skill-tracks { display: grid; gap: clamp(.8rem, 1.6vw, 1.75rem); }
+.skill-track {
+  position: relative;
+  overflow: clip;
+  border: 1px solid #087e5b;
+  border-radius: 4rem;
+  background: #041511;
+  box-shadow: inset 0 0 1.25rem #00e6a016;
+  padding-inline: clamp(2rem, 4.6vw, 5rem);
+}
+.skill-track-window {
+  container-type: inline-size;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+.skill-track-belt { display: flex; width: max-content; animation: skill-flow var(--track-duration) linear infinite; }
+.skill-track[data-direction="right"] .skill-track-belt { animation-direction: reverse; }
+.skill-track:hover .skill-track-belt { animation-play-state: paused; }
+@keyframes skill-flow { to { transform: translateX(-50%); } }
+.skill-track-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: none;
+  gap: clamp(1.4rem, 3vw, 3.5rem);
+  min-width: 100cqw;
+  min-height: clamp(4rem, 5.2vw, 5.8rem);
+  list-style: none;
+  margin: 0;
+  padding: .6rem clamp(1rem, 1.6vw, 2rem);
+}
+.skill-item { display: flex; align-items: center; gap: clamp(.55rem, 1.1vw, 1.1rem); white-space: nowrap; font-size: clamp(1rem, 1.4vw, 1.5rem); }
+.skill-item:hover { color: #8affd8; text-shadow: 0 0 1rem #00e6a06b; }
+.skill-logo { display: block; object-fit: contain; width: clamp(1.55rem, 2.75vw, 3.15rem); height: clamp(1.55rem, 2.75vw, 3.15rem); }
+.skill-logo--github, .skill-logo--express { filter: brightness(0) invert(.94); }
+.skill-track-arrow { position: absolute; pointer-events: none; inset: 50% clamp(.7rem, 2vw, 2rem) auto auto; transform: translateY(-50%); font: 1.8rem/1 system-ui, sans-serif; color: #00e6a0; }
+.skill-track[data-direction="left"] .skill-track-arrow { inset-inline: clamp(.7rem, 2vw, 2rem) auto; }
+.skill-controls { display: flex; justify-content: end; margin-top: 1rem; }
+.skill-controls button { border: 1px solid #34584d; border-radius: 2rem; padding: .55rem .9rem; background: #0a211a; color: #b5d4c9; font-size: .83rem; }
+.skill-controls button:hover { border-color: #00e6a0; color: #f5f7f6; }
+.technical-skills[data-static] .skill-track, .technical-skills[data-static] .skill-track-window { border-radius: 1.2rem; mask-image: none; }
+.technical-skills[data-static] .skill-track-belt { animation: none; width: auto; }
+.technical-skills[data-static] .skill-track-list { min-width: 0; flex: 1 1 auto; flex-wrap: wrap; gap: .75rem 1.4rem; justify-content: center; padding-block: 1rem; }
+.technical-skills[data-static] [data-copy], .technical-skills[data-static] .skill-track-arrow { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .technical-skills .skill-track, .technical-skills .skill-track-window { border-radius: 1.2rem; mask-image: none; }
+  .technical-skills .skill-track-belt { animation: none; width: auto; }
+  .technical-skills .skill-track-list { min-width: 0; flex: 1 1 auto; flex-wrap: wrap; gap: .75rem 1.4rem; justify-content: center; padding-block: 1rem; }
+  .technical-skills [data-copy], .technical-skills .skill-track-arrow, .skill-controls { display: none; }
+}
+.technical-skills[data-static] .skill-item { white-space: normal; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .technical-skills .skill-item { white-space: normal; text-align: center; }
+}
