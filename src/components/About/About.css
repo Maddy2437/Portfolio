@@ -55,8 +55,8 @@
 
 .about-typing { position:relative; }
 .about-typing[data-pending] .about-typing-copy { opacity:0; }
-.about-typing-visual { position:absolute; inset:0; pointer-events:none; }
-.about-typing-visual span::after {
+.about-typing-visual { position:absolute; inset:0; padding-left:inherit; pointer-events:none; }
+.about-typing-line::after {
   content:'';
   position:absolute;
   width:1px;

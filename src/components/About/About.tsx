@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { AboutCardEntrance, AboutIntroduction, portraitEntrance, useAboutEntrance } from './AboutEntrance';
+import { AboutCardEntrance, AboutTypewriter, portraitEntrance, useAboutEntrance, useAboutViewport } from './AboutEntrance';
 import './About.css';
 
 const passions = [
@@ -36,34 +36,37 @@ export const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, 
 
 export function About() {
   const reduced = useReducedMotion();
-  const intro = useAboutEntrance('intro', reduced);
-  const passion = useAboutEntrance('passions', reduced);
-  const principle = useAboutEntrance('principles', reduced);
-  function reveal(delay = 0) {
-    return {
-      initial: reduced ? false as const : { opacity: .65, y: 8 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true, amount: .1 },
-      transition: { duration: reduced ? 0 : .32, delay: reduced ? 0 : delay },
-    };
-  }
+  const introView = useAboutViewport();
+  const passionView = useAboutViewport();
+  const principleView = useAboutViewport();
+  const closingView = useAboutViewport();
+  const intro = useAboutEntrance('intro', introView, reduced, true,
+    passionView.inView || principleView.inView || closingView.inView);
+  const passion = useAboutEntrance('passions', passionView, reduced, intro.finished,
+    principleView.inView || closingView.inView);
+  const principle = useAboutEntrance('principles', principleView, reduced, passion.finished, closingView.inView);
+  const closing = useAboutEntrance('closing', closingView, reduced, principle.finished);
   return <section className="about-page" id="about-top" aria-label="About me">
-    <section className="about-intro about-band" ref={intro.ref}>
+    <section className="about-intro about-band" ref={introView.ref}>
       <div><Label number="01">ABOUT ME</Label>
         <h1>A little<br /><em>about me.</em></h1>
-        <AboutIntroduction text="A short introduction about who I am, what I do and what keeps me curious." animate={intro.animate} inView={intro.inView} />
+        <p className="about-lede">A short introduction about who I am, what I do and what keeps me curious.</p>
         <div className="about-actions"><a href="#about/beyond">Get to know me ↓</a>
           {resume ? <a href={resume} target="_blank" rel="noreferrer">Resume <Icon name="arrow" /></a> : <button disabled title="Résumé pending">Resume <Icon name="arrow" /></button>}</div>
       </div>
       <motion.div className="portrait-stage" variants={portraitEntrance}
-        initial={intro.animate ? 'waiting' : false} animate={intro.animate && !intro.inView ? 'waiting' : 'arrived'}><div className="portrait-frame">
+        initial={intro.animate ? 'waiting' : false} animate={intro.animate && !intro.started ? 'waiting' : 'arrived'}
+        onAnimationComplete={definition => {
+          if (definition === 'arrived' && intro.started && !intro.finished) intro.finish();
+        }}><div className="portrait-frame">
         {portrait ? <img src={portrait} alt="Madhav Soni" /> : <span className="portrait-monogram" aria-label="Portrait pending">MS</span>}
       </div></motion.div>
     </section>
-    <section className="about-band about-row" id="beyond" ref={passion.ref}>
-      <motion.div {...reveal()}><Label number="02">BEYOND THE CODE</Label><h2>What I’m <br /><em>passionate about.</em></h2></motion.div>
+    <section className="about-band about-row" id="beyond" ref={passionView.ref}>
+      <div><Label number="02">BEYOND THE CODE</Label><h2>What I’m <br /><em>passionate about.</em></h2></div>
       <div className="passion-grid">{passions.map((card, i) => (
-        <AboutCardEntrance key={card.title} index={i} animate={passion.animate} inView={passion.inView}>
+        <AboutCardEntrance key={card.title} index={i} animate={passion.animate} started={passion.started}
+          onComplete={i === passions.length - 1 ? passion.finish : undefined}>
           <a className="about-card passion-card" href={card.href}>
             <img src={'/images/passions/' + card.image + '.webp'} alt="" loading="lazy" /><Icon name={card.icon} /><span aria-hidden="true" className="corner-arrow"><Icon name="arrow" /></span>
             <h3>{card.title}</h3><p>{card.copy}</p>
@@ -71,17 +74,21 @@ export function About() {
         </AboutCardEntrance>
       ))}</div>
     </section>
-    <section className="about-band about-row" ref={principle.ref}><motion.div {...reveal()}><Label number="03">WHAT DRIVES ME</Label><h2>My <br /><em>principles.</em></h2></motion.div>
+    <section className="about-band about-row" ref={principleView.ref}><div><Label number="03">WHAT DRIVES ME</Label><h2>My <br /><em>principles.</em></h2></div>
       <div className="principle-grid">{principles.map((card, i) => (
-        <AboutCardEntrance key={card.title} index={i} animate={principle.animate} inView={principle.inView}>
+        <AboutCardEntrance key={card.title} index={i} animate={principle.animate} started={principle.started}
+          onComplete={i === principles.length - 1 ? principle.finish : undefined}>
           <article className="about-card">
             <Icon name={card.icon} /><h3>{card.title}</h3><p>{card.copy}<br />{card.detail}</p>
           </article>
         </AboutCardEntrance>
       ))}</div>
     </section>
-    <section className="about-band about-closing"><Label number="04">ABOUT ME</Label>
-      <motion.blockquote {...reveal()}><b aria-hidden="true">//</b><p>A curious builder, problem solver and an engineering student who enjoys turning ideas into <strong>real and impactful solutions.</strong></p></motion.blockquote>
+    <section className="about-band about-closing" ref={closingView.ref}><Label number="04">ABOUT ME</Label>
+      <blockquote><b aria-hidden="true">//</b>
+        <AboutTypewriter text="A curious builder, problem solver and an engineering student who enjoys turning ideas into "
+          highlight="real and impactful solutions." pending={!closing.finished} started={closing.started} onComplete={closing.finish} />
+      </blockquote>
     </section>
   </section>;
 }
