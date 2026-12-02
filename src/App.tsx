@@ -23,15 +23,19 @@ export default function App() {
   const origin = about ? 'about' : 'home';
   const panel = navigation.find(label => slug(label) === section);
   const project = section === 'projects' ? panelContent.Projects.findIndex(entry => slug(entry.heading) === item) : -1;
-  const page = project >= 0 ? 'project/' + item : origin;
+  const page = project >= 0 ? 'project/' + item : 'portfolio';
 
   function positionPage() {
     if (section === 'beyond') document.getElementById('beyond')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
-    else if (!section || project >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (project >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (!section) document.getElementById(about ? 'about-top' : 'intro')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
   }
   useEffect(positionPage, [hash, reduced]);
   const openPanel: OpenPanel = (next, opener) => {
     trigger.current = opener;
+    if (next === 'About Me' && location.hash === '#about') {
+      document.getElementById('about-top')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+    }
     location.hash = next === 'About Me' ? 'about' : origin + '/' + slug(next);
   };
   function closePanel() {
@@ -43,9 +47,9 @@ export default function App() {
       <motion.div key={page} initial={{ opacity: reduced ? 1 : .55, x: reduced ? 0 : about ? 8 : -8, scale: reduced ? 1 : .998 }}
         animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : -5 }}
         transition={{ duration: reduced ? 0 : .18 }} onAnimationComplete={positionPage}>
-        {project >= 0 ? <ProjectDetail index={project} back={'#' + origin + '/projects'} /> : about ? <About /> : <>
+        {project >= 0 ? <ProjectDetail index={project} back={'#' + origin + '/projects'} /> : <>
           <a className="skip-link" href="#intro">Skip to introduction</a>
-          <Navbar openPanel={openPanel} /><main><Hero openPanel={openPanel} /></main>
+          <Navbar openPanel={openPanel} /><main><Hero openPanel={openPanel} /><About /></main>
         </>}
       </motion.div>
     </AnimatePresence>

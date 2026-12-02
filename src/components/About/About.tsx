@@ -44,7 +44,7 @@ export function About() {
       transition: { duration: reduced ? 0 : .32, delay: reduced ? 0 : delay },
     };
   }
-  return <main className="about-page" id="about-top">
+  return <section className="about-page" id="about-top" aria-label="About me">
     <header className="about-header">
       <a href="#home" className="about-brand"><b>//</b> Madhav Soni</a>
       <nav aria-label="Portfolio navigation"><a href="#home">Home</a>{navigation.map(label => {
@@ -79,5 +79,5 @@ export function About() {
     <section className="about-band about-closing"><Label number="04">ABOUT ME</Label>
       <motion.blockquote {...reveal()}><b aria-hidden="true">//</b><p>A curious builder, problem solver and an engineering student who enjoys turning ideas into <strong>real and impactful solutions.</strong></p></motion.blockquote>
     </section>
-  </main>;
+  </section>;
 }
