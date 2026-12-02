@@ -14,44 +14,14 @@
 .detail-study h2 { margin-bottom: .65rem; }
 @media (max-width: 660px) { .detail-study { grid-template-columns: 1fr; } .detail-figure .project-preview { aspect-ratio: 1.5; } }
 
-.detail--showcase {
-  --project-accent: #d48bff;
-  padding: clamp(1.25rem, 2.55vw, 2.65rem) clamp(1rem, 4vw, 4rem) 4rem;
-  background: radial-gradient(ellipse at 55% 0%, #17102a, transparent 46rem), #090813;
-}
-.detail--showcase .project-detail-inner { max-width: 96rem; }
-.detail--showcase .detail-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  column-gap: 1.5rem;
-  margin: 1.45rem 0 1.25rem;
-}
-.detail--showcase .detail-heading > :not(.showcase-links) { grid-column: 1; }
-.detail--showcase .detail-heading h1 { font-size: clamp(1.95rem, 4vw, 3.4rem); }
-.detail--showcase .detail-heading .showcase-links { grid-area: 2 / 2 / span 3; justify-content: flex-end; align-self: center; }
-.detail--showcase .detail-heading .showcase-links a {
-  padding: .55rem .85rem;
-  border: 1px solid #ac6ada92;
-  border-radius: 999px;
-  color: #f5e8ff;
-  background: #2d1a4080;
-  text-decoration: none;
-  font-size: .9rem;
-}
-.detail--showcase .detail-heading .showcase-links a:hover { background: #492766; border-color: var(--project-accent); }
-.detail--showcase .detail-heading .showcase-links:empty { display: none; }
-.detail--showcase .detail-heading .project-stack { margin-top: .55rem; }
-.detail-artwork a { display: block; border-radius: .8rem; }
-.detail-artwork img {
-  display: block;
+.project-artwork {
+  position: relative;
   width: 100%;
-  height: auto;
-  border: 1px solid #9162b974;
-  border-radius: inherit;
+  min-height: 0;
+  background: #080713;
 }
-.detail--showcase .detail-study { border-color: #6e508899; }
-@media (max-width: 660px) {
-  .detail--showcase .detail-heading { display: block; }
-  .detail--showcase .detail-heading .showcase-links { justify-content: flex-start; margin-top: .65rem; }
-}
+.project-artwork img { display: block; width: 100%; height: auto; }
+.artwork-hotspot { position: absolute; display: block; border-radius: 999px; }
+.artwork-hotspot[href]:hover { background: #d9a1ff28; }
+.artwork-hotspot[href]:focus-visible { outline: 2px solid #f1c6ff; outline-offset: 1px; }
+.artwork-hotspot--unavailable { background: #08071160; cursor: not-allowed; }
