@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useInView, type Variants } from 'framer-motion';
 
-type Sequence = 'intro' | 'passions' | 'principles' | 'closing';
+type Sequence = 'intro' | 'passions' | 'principles' | 'closing' | 'achievements';
 type Phase = 'waiting' | 'playing' | 'settled' | 'skipped';
 const played = new Set<Sequence>();
 const easeOut = [0.12, 0.82, 0.24, 1] as const;
@@ -50,18 +50,22 @@ export const portraitEntrance: Variants = {
   arrived: { x: 0, scale: 1, opacity: 1, transition: { duration: .38, ease: easeOut } },
 };
 
-const cardEntrance: Variants = {
-  waiting: (index: number) => ({
-    x: (index % 2 === 0 ? -1 : 1) * (window.innerWidth <= 650
-      ? Math.min(window.innerWidth * .23, 130)
-      : window.innerWidth),
-    opacity: 0,
-  }),
-  arrived: (index: number) => ({
-    x: 0, opacity: 1,
-    transition: { duration: .55, delay: index * .5, ease: easeOut },
-  }),
-};
+export function createDirectionalEntrance(
+  travel = (width: number) => width <= 650 ? Math.min(width * .23, 130) : width,
+): Variants {
+  return {
+    waiting: (index: number) => ({
+      x: (index % 2 === 0 ? -1 : 1) * travel(window.innerWidth),
+      opacity: 0,
+    }),
+    arrived: (index: number) => ({
+      x: 0, opacity: 1,
+      transition: { duration: .55, delay: index * .5, ease: easeOut },
+    }),
+  };
+}
+
+const cardEntrance = createDirectionalEntrance();
 
 export function AboutCardEntrance({ index, animate, started, onComplete, children }: {
   index: number;
@@ -93,9 +97,9 @@ export function AboutCardEntrance({ index, animate, started, onComplete, childre
   );
 }
 
-export function AboutTypewriter({ text, highlight, pending, started, onComplete }: {
+export function AboutTypewriter({ text, highlight = '', pending, started, onComplete }: {
   text: string;
-  highlight: string;
+  highlight?: string;
   pending: boolean;
   started: boolean;
   onComplete: () => void;

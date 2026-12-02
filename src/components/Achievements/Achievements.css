@@ -1,5 +1,6 @@
 .achievements {
   --award-accent: var(--emerald, #00e6a0);
+  --mint: var(--award-accent);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -58,3 +59,10 @@
   .achievement-leadership { grid-template-columns: 33% 1fr; min-height: 9rem; }
 }
 @media (max-width: 375px) { .achievement-stats { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .achievements-heading, .achievement-stats li, .achievement-leadership {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
