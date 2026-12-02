@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   category: string;
-  visual: 'blood' | 'dsa' | 'research' | 'runner' | 'local';
+  visual: 'blood' | 'dsa' | 'research' | 'runner' | 'local' | 'resonance';
   description: string;
   stack: string[];
   github?: string;
@@ -51,8 +51,19 @@ export const projects: Project[] = [
   },
 ];
 
+export const resonanceDigital: Project = {
+  id: 'resonance-digital', title: 'Resonance Digital', category: 'Company website', visual: 'resonance',
+  description: 'The website for Resonance Digital LLP, showcasing its products, services and work.',
+  stack: ['React', 'TypeScript', 'Vite', 'Tailwind'],
+  github: 'https://github.com/Maddy2437/Resonance_website',
+  caseStudy: [
+    ['The goal', 'Give visitors a clear place to learn what Resonance Digital offers and explore its work.'],
+    ['The website', 'The site brings the company’s products and services together in a responsive React interface, with a contact flow for inquiries.'],
+  ],
+};
+
 export function findProject(id: string | undefined) {
-  return projects.find(project => project.id === (id === 'somatic-mosaicism-research' ? 'somatic-mosaicism' : id))
+  return [...projects, resonanceDigital].find(project => project.id === (id === 'somatic-mosaicism-research' ? 'somatic-mosaicism' : id))
     ?? (id === 'local-llm-experiments' ? localModels : undefined);
 }
 

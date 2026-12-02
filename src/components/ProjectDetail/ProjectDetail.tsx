@@ -6,7 +6,7 @@ import './ProjectDetail.css';
 export function ProjectDetail({ project }: { project: Project }) {
   return <main className={`project-detail detail--${project.visual}`}>
     <div className="project-detail-inner">
-      <a className="detail-back" href="#projects">← All projects</a>
+      <a className="detail-back" href={project.visual === 'resonance' ? '#real-world-projects' : '#projects'}>← Back to projects</a>
       <header className="detail-heading">
         <p className="showcase-kicker">{project.category}</p>
         <h1>{project.title}</h1>

@@ -53,3 +53,18 @@
 }
 .project-arrow-glyph { font-family: system-ui, sans-serif; }
 .showcase-arrow { font-family: system-ui, sans-serif; }
+
+.real-world-projects {
+  scroll-margin-top: var(--nav-height);
+  border-top: 1px solid #24453a;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  padding-top: clamp(1.75rem, 3vw, 3rem);
+}
+.real-world-projects h2 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2rem, 3.2vw, 3.65rem);
+  letter-spacing: -.04em;
+}
+.real-world-projects h2 em { color: #32d99c; font-style: normal; }
+.real-world-projects .showcase-card { min-height: clamp(19rem, 24vw, 25rem); }
+.real-world-projects .showcase-copy p { max-width: 29ch; }

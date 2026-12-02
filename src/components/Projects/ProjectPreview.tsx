@@ -28,6 +28,10 @@ export function ProjectPreview({ project }: { project: Project }) {
       <strong>VOID<br />RUNNER</strong>
       <div className="preview-mountains" />
       <div className="preview-runner-track"><i /><b /><b /></div>
+    </div> : project.visual === 'resonance' ? <div className="preview-resonance">
+      <header>Resonance Digital</header>
+      <strong>Building<br /><em>Digital Solutions</em></strong>
+      <p>Products, tools and experiences.</p>
     </div> : <div className="preview-research"><strong>Local model experiments</strong></div>}
   </div>;
 }

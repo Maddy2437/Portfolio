@@ -28,3 +28,13 @@
 .preview-runner-track i { left: 22%; background: #7cf4cf; }
 .preview-runner-track b { left: 59%; }
 .preview-runner-track b + b { left: 78%; }
+
+.preview-resonance {
+  height: 100%;
+  padding: 4cqw 6cqw;
+  background: radial-gradient(ellipse at 105% 65%, #007951, transparent 48%), #061411;
+}
+.preview-resonance header { border-bottom: 1px solid #245146; padding-bottom: 3cqw; font-size: 3cqw; font-weight: 700; }
+.preview-resonance strong { display: block; margin: 5cqw 0 2cqw; font-size: 6cqw; line-height: 1; }
+.preview-resonance em { color: #61f3be; font-style: normal; }
+.preview-resonance p { font-size: 2.65cqw; color: #b1c7bf; }

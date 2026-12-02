@@ -30,7 +30,7 @@ export default function App() {
   function positionPage() {
     if (section === 'beyond') document.getElementById('beyond')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (project) window.scrollTo({ top: 0, behavior: 'instant' });
-    else if (projectsRoute) document.getElementById('projects')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+    else if (base === 'real-world-projects' || projectsRoute) document.getElementById(base === 'real-world-projects' ? base : 'projects')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (!section) document.getElementById(about ? 'about-top' : 'intro')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
   }
   useEffect(positionPage, [hash, reduced]);
@@ -45,7 +45,7 @@ export default function App() {
     trigger.current?.focus();
   }
   return <div className="portfolio">
-    {!project && <Navbar openPanel={openPanel} projectsActive={projectsRoute} />}
+    {!project && <Navbar openPanel={openPanel} projectsActive={projectsRoute || base === 'real-world-projects'} />}
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={page} initial={{ opacity: reduced ? 1 : .55, x: reduced ? 0 : about ? 8 : -8, scale: reduced ? 1 : .998 }}
         animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : -5 }}
