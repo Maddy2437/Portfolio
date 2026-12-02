@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { navigation, type OpenPanel } from '../../config/portfolio';
 import './Navbar.css';
 
-export function Navbar({ openPanel, projectsActive, skillsActive }: { openPanel: OpenPanel; projectsActive: boolean; skillsActive: boolean }) {
+export function Navbar({ openPanel, projectsActive, skillsActive, achievementsActive }: { openPanel: OpenPanel; projectsActive: boolean; skillsActive: boolean; achievementsActive: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -46,8 +46,8 @@ export function Navbar({ openPanel, projectsActive, skillsActive }: { openPanel:
         <nav id="navigation" className="nav-links" aria-label="Main">
           {navigation.map(panel => (
             <button className="nav-item" type="button" key={panel}
-              aria-current={(panel === 'Projects' && projectsActive) || (panel === 'Technical Skills' && skillsActive) ? 'location' : undefined}
-              aria-haspopup={panel !== 'About Me' && panel !== 'Projects' && panel !== 'Technical Skills' ? 'dialog' : undefined}
+              aria-current={(panel === 'Projects' && projectsActive) || (panel === 'Technical Skills' && skillsActive) || (panel === 'Achievements' && achievementsActive) ? 'location' : undefined}
+              aria-haspopup={panel !== 'About Me' && panel !== 'Projects' && panel !== 'Technical Skills' && panel !== 'Achievements' ? 'dialog' : undefined}
               onClick={event => {
                 dismiss();
                 openPanel(panel, menuOpen && toggleRef.current ? toggleRef.current : event.currentTarget);
