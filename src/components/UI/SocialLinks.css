@@ -1,0 +1,25 @@
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.35rem, 2.85vw, 3.5rem);
+  margin-top: clamp(1.45rem, 2.35vw, 3rem);
+  margin-left: .45vw;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .78em;
+  min-height: 2.4rem;
+  font-size: clamp(.82rem, .9vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: .07em;
+}
+.social-link svg { width: 1.55em; height: 1.55em; }
+.social-link span { text-decoration: underline; text-decoration-color: #78998e; text-underline-offset: .18em; }
+a.social-link:hover { color: var(--emerald); }
+.social-divider { width: 1px; height: 1.3rem; background: #a4b2ac; }
+@media (max-width: 900px) {
+  .social-links { margin: 1rem 0 .6rem; gap: 1.55rem; }
+  .social-link { min-height: 2.75rem; }
+  .social-divider { height: 1rem; }
+}

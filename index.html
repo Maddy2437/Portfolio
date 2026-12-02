@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020805" />
+    <meta name="description" content="Madhav Soni, BITS Pilani, Goa Campus. Building at the intersection of code, systems and intelligence." />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/images/orbital-planet.webp"
+      imagesrcset="/images/orbital-planet-640.webp 640w, /images/orbital-planet.webp 927w"
+      imagesizes="(max-width: 900px) 100vw, 56vw" fetchpriority="high" />
+    <style>
+      body { margin: 0; background: #010705; color: #f7f9f8; }
+      .startup-hero { position: relative; isolation: isolate; display: grid; align-content: center;
+        min-height: 100vh; padding: 2rem 7vw; box-sizing: border-box; overflow: hidden; font-family: system-ui, sans-serif; }
+      .startup-copy { position: relative; }
+      .startup-copy h1 { margin: 0; font-size: clamp(2rem, 5vw, 6rem); line-height: 1.06; }
+      .startup-copy span, .startup-copy a { color: #35ffba; }
+      .startup-copy p { line-height: 1.5; margin: .75rem 0 1.25rem; }
+      .startup-planet { position: absolute; z-index: -1; inset: auto 0 0 auto; width: 56%; height: 92%;
+        object-fit: cover; object-position: center; mask-image: linear-gradient(90deg, transparent, black 10%); }
+      @media (max-width: 900px) {
+        .startup-hero { display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: 2.5rem 6vw 0; }
+        .startup-copy h1 { font-size: clamp(2rem, 9vw, 4rem); }
+        .startup-planet { position: relative; z-index: auto; width: calc(100% + 12vw); height: auto; margin-inline: -6vw;
+          mask-image: linear-gradient(transparent, black 9%); }
+      }
+    </style>
+    <title>Madhav Soni — Developer Portfolio</title>
+  </head>
+  <body>
+    <div id="root">
+      <main class="startup-hero">
+        <div class="startup-copy">
+          <h1>MADHAV <span>SONI</span></h1>
+          <p>BITS Pilani, Goa Campus</p>
+          <p>Building at the intersection of<br />code, systems and intelligence.</p>
+          <a href="https://github.com/Maddy2437?tab=repositories">Explore my work</a>
+        </div>
+        <img class="startup-planet" src="/images/orbital-planet.webp"
+          srcset="/images/orbital-planet-640.webp 640w, /images/orbital-planet.webp 927w"
+          sizes="(max-width: 900px) 100vw, 56vw" width="927" height="855" alt="" fetchpriority="high" />
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

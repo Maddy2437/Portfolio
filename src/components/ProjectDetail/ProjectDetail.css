@@ -1,0 +1,4 @@
+.project-detail { min-height:100svh; padding:clamp(2rem,9vw,8rem); background:#020b09; }
+.project-detail a { color:#65f5c2; text-decoration:underline; text-underline-offset:.25em; }
+.project-detail h1 { margin:3rem 0 1rem; font-size:clamp(2.3rem,5vw,5rem); }
+.project-detail p { max-width:42rem; line-height:1.6; margin-bottom:1.25rem; color:#b8c5c0; }

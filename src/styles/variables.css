@@ -1,0 +1,11 @@
+:root {
+  color-scheme: dark;
+  --space: #010705;
+  --white: #f7f9f8;
+  --emerald: #09f3a2;
+  --line: rgb(231 255 247 / 19%);
+  --sans: 'DM Sans', Arial, sans-serif;
+  --gutter: clamp(1.5rem, 7.18vw, 12rem);
+  --nav-height: clamp(3.75rem, 3.8vw, 5rem);
+  --transition: 160ms ease-out;
+}

@@ -1,0 +1,43 @@
+@import './variables.css';
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Madhav Wordmark';
+  src: url('/fonts/madhav-wordmark.woff') format('woff');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-600-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-700-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--space); color: var(--white); font-family: var(--sans); }
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+h1, p { margin: 0; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--emerald); outline-offset: 5px; }
+.portfolio { position: relative; isolation: isolate; }
+.skip-link { position: absolute; z-index: 10; top: .75rem; left: .75rem; padding: .75rem; background: var(--space); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}

@@ -1,0 +1,82 @@
+.navbar {
+  position: absolute;
+  inset: 0 3.6% auto 4.5%;
+  z-index: 3;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 12%);
+}
+.monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: .45em;
+  width: 1.8em;
+  height: 1.08em;
+  font-family: 'Madhav Wordmark', var(--sans);
+  font-size: clamp(1.65rem, 2.05vw, 2.4rem);
+}
+.monogram::before, .monogram::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: .21em;
+  border-block: 1.5px solid var(--emerald);
+}
+.monogram::before { left: 0; border-left: 1.5px solid var(--emerald); }
+.monogram::after { right: 0; border-right: 1.5px solid var(--emerald); }
+.nav-panel { height: 100%; }
+.nav-links { display: flex; align-items: stretch; height: 100%; gap: clamp(.85rem, 3.3vw, 4.5rem); padding-right: .8vw; }
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem 0 0;
+  background: none;
+  border: 0;
+  text-transform: uppercase;
+  font-size: clamp(.7rem, .85vw, .99rem);
+  font-weight: 700;
+  letter-spacing: .19em;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 0;
+  height: 2px;
+  background: var(--emerald);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.nav-item:hover, .nav-item:focus-visible { color: var(--emerald); }
+.nav-item:hover::after { opacity: .75; }
+.menu-toggle { display: none; }
+@media (max-width: 900px) {
+  .navbar { inset-inline: var(--gutter); }
+  .navbar::before { left: 0; background: var(--line); }
+  .monogram { margin-top: 0; }
+  .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; }
+  .menu-toggle svg { width: 24px; stroke: var(--white); stroke-width: 1.4; }
+  .nav-panel { display: none; position: absolute; inset: 100% 0 auto; height: auto; background: #03100c; border: 1px solid var(--line); }
+  .nav-panel.is-open { display: block; }
+  .nav-links { height: auto; padding: .45rem 1rem; flex-direction: column; gap: 0; }
+  .nav-item { width: fit-content; padding: .85rem .25rem; font-size: .76rem; }
+  .nav-item::after { left: .25rem; right: .25rem; }
+}
+
+.navbar::before {
+  background: linear-gradient(90deg, transparent, #78ecc33b 26%, #4fa4885c);
+}
+.monogram { text-shadow: 0 0 .45em #c2ffe363; }
