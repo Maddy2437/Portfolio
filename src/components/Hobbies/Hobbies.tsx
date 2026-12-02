@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { HobbyScenery } from './HobbyScenery';
 import { HobbyCube } from './HobbyCube';
 import { interests } from './interests';
@@ -10,7 +10,6 @@ for (let i = names.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
   [names[i], names[j]] = [names[j], names[i]];
 }
-const revealOrder = new Map(names.map((name, index) => [name, index]));
 let revealStarted = false;
 
 const contentReveal: Variants = {
@@ -27,12 +26,27 @@ export function Hobbies() {
   const [eligible] = useState(() => !revealStarted && typeof IntersectionObserver !== 'undefined');
   const animate = eligible && !reduced;
   const section = useRef<HTMLElement>(null);
-  const inView = useInView(section, { once: true, margin: '-60px 0px 0px 0px' });
-  useEffect(() => {
-    if (animate && inView) revealStarted = true;
-  }, [animate, inView]);
+  const [revealOrder, setRevealOrder] = useState<ReadonlyMap<string, number> | null>(null);
 
-  return <section ref={animate ? section : undefined} id="hobbies" className="hobbies" aria-labelledby="hobbies-title">
+  useEffect(() => {
+    if (!animate || revealOrder || !section.current) return;
+
+    const observer = new IntersectionObserver(entries => {
+      const visible = new Set(entries.filter(entry => entry.isIntersecting && entry.intersectionRatio >= .15)
+        .map(entry => entry.target.getAttribute('data-hobby')));
+      if (!visible.size) return;
+
+      observer.disconnect();
+      revealStarted = true;
+      const order = [...names.filter(name => visible.has(name)), ...names.filter(name => !visible.has(name))];
+      setRevealOrder(new Map(order.map((name, index) => [name, index])));
+    }, { threshold: .15, rootMargin: '-60px 0px 0px 0px' });
+
+    section.current.querySelectorAll('[data-hobby]').forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, [animate, revealOrder]);
+
+  return <section ref={section} id="hobbies" className="hobbies" aria-labelledby="hobbies-title">
     <img className="hobby-background" src={import.meta.env.BASE_URL + 'images/hobbies-emerald-horizon.webp'} width="1670" height="941" alt="" loading="lazy" decoding="async" />
     <header className="hobbies-heading">
       <p className="hobbies-kicker">Beyond Academics</p>
@@ -43,9 +57,9 @@ export function Hobbies() {
       <HobbyScenery />
       <HobbyCube />
       {interests.map((column, side) => <ul key={side} className={`hobby-column hobby-column--${side === 0 ? 'left' : 'right'}`}>
-        {column.map(({ name, description }) => <li key={name} className="hobby-card">
-          <motion.div className="hobby-card-content" variants={contentReveal} custom={revealOrder.get(name)}
-            initial={animate ? 'waiting' : false} animate={animate && !inView ? 'waiting' : 'revealed'}>
+        {column.map(({ name, description }) => <li key={name} className="hobby-card" data-hobby={name}>
+          <motion.div className="hobby-card-content" variants={contentReveal} custom={revealOrder?.get(name) ?? 0}
+            initial={animate ? 'waiting' : false} animate={animate && !revealOrder ? 'waiting' : 'revealed'}>
             <h3>{name}</h3>
             <p>{description}</p>
           </motion.div>
