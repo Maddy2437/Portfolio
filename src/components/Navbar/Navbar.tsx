@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { navigation, type OpenPanel } from '../../config/portfolio';
 import './Navbar.css';
@@ -29,8 +30,8 @@ export function Navbar({ openPanel }: { openPanel: OpenPanel }) {
     };
   }, [menuOpen]);
 
-  return (
-    <header ref={headerRef} className="navbar" onBlur={event => {
+  return createPortal(
+    <header ref={headerRef} className="portfolio-navbar" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) dismiss();
     }}>
       <a href="#intro" className="monogram" aria-label="Madhav Soni home" onClick={dismiss}>M</a>
@@ -54,6 +55,7 @@ export function Navbar({ openPanel }: { openPanel: OpenPanel }) {
           ))}
         </nav>
       </div>
-    </header>
+    </header>,
+    document.body,
   );
 }

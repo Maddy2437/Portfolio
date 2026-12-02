@@ -1,15 +1,15 @@
-.navbar {
+.portfolio-navbar {
   position: fixed;
   inset: 0 0 auto;
   padding-inline: 4.5% 3.6%;
   background: #020b09f5;
-  z-index: 3;
+  z-index: 20;
   height: var(--nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.navbar::before {
+.portfolio-navbar::before {
   content: '';
   position: absolute;
   inset: auto 3.6% 0 18%;
@@ -66,8 +66,8 @@
 .nav-item:hover::after { opacity: .75; }
 .menu-toggle { display: none; }
 @media (max-width: 900px) {
-  .navbar { padding-inline: var(--gutter); }
-  .navbar::before { left: 0; background: var(--line); }
+  .portfolio-navbar { padding-inline: var(--gutter); }
+  .portfolio-navbar::before { left: 0; background: var(--line); }
   .monogram { margin-top: 0; }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; }
   .menu-toggle svg { width: 24px; stroke: var(--white); stroke-width: 1.4; }
@@ -78,7 +78,7 @@
   .nav-item::after { left: .25rem; right: .25rem; }
 }
 
-.navbar::before {
+.portfolio-navbar::before {
   background: linear-gradient(90deg, transparent, #78ecc33b 26%, #4fa4885c);
 }
 .monogram { text-shadow: 0 0 .45em #c2ffe363; }
