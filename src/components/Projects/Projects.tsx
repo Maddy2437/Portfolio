@@ -36,6 +36,7 @@ export function Projects() {
       <section id="real-world-projects" className="real-world-projects" aria-labelledby="real-world-title">
         <h2 id="real-world-title">Real-World <em>Projects.</em></h2>
         <ProjectCard project={resonanceDigital} index={0} />
+        <a className="showcase-next" href="#technical-skills">Technical Skills <span aria-hidden="true">↓</span></a>
       </section>
     </div>
   </section>;

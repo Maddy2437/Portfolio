@@ -68,3 +68,17 @@
 .real-world-projects h2 em { color: #32d99c; font-style: normal; }
 .real-world-projects .showcase-card { min-height: clamp(19rem, 24vw, 25rem); }
 .real-world-projects .showcase-copy p { max-width: 29ch; }
+
+.showcase-next {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  padding: .65rem 1rem;
+  color: var(--project-accent);
+  border: 1px solid #356052;
+  border-radius: 2rem;
+}
+.showcase-next:hover { border-color: var(--project-accent); }
+.showcase-next span { font-family: system-ui, sans-serif; }

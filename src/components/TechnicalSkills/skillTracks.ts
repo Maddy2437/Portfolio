@@ -13,46 +13,46 @@ export interface SkillTrackData {
 // Starting inventory. Add, remove or reorder entries here as the portfolio evolves.
 export const skillTracks: SkillTrackData[] = [
   {
-    name: 'Programming languages', direction: 'right', duration: 46,
+    name: 'Programming languages and computer science', direction: 'left', duration: 55,
     skills: [
       { name: 'C', logo: 'c' }, { name: 'C++', logo: 'cplusplus' },
       { name: 'Python', logo: 'python' }, { name: 'Java', logo: 'java' },
       { name: 'JavaScript', logo: 'javascript' }, { name: 'TypeScript', logo: 'typescript' },
-      { name: 'SQL' },
+      { name: 'SQL' }, { name: 'Data Structures and Algorithms' },
+      { name: 'Object-Oriented Programming' }, { name: 'Computer Networks' },
+      { name: 'Computer Architecture' },
     ],
   },
   {
-    name: 'Web development and storage', direction: 'left', duration: 67,
+    name: 'Web development and storage', direction: 'right', duration: 61,
     skills: [
       { name: 'React', logo: 'react' }, { name: 'Vite', logo: 'vitejs' },
       { name: 'Tailwind CSS', logo: 'tailwindcss' }, { name: 'Node.js', logo: 'nodejs' },
       { name: 'Express.js', logo: 'express' }, { name: 'MongoDB', logo: 'mongodb' },
-      { name: 'HTML', logo: 'html5' }, { name: 'CSS', logo: 'css3' },
-      { name: 'Framer Motion' }, { name: 'REST APIs' },
+      { name: 'REST APIs' },
       { name: 'MySQL', logo: 'mysql' }, { name: 'PostgreSQL', logo: 'postgresql' },
       { name: 'SQLite', logo: 'sqlite' }, { name: 'LocalStorage' },
     ],
   },
   {
-    name: 'Developer tools', direction: 'right', duration: 51,
+    name: 'Developer tools and frontend foundations', direction: 'left', duration: 52,
     skills: [
       { name: 'Docker', logo: 'docker' }, { name: 'Git', logo: 'git' },
       { name: 'GitHub', logo: 'github' }, { name: 'Linux', logo: 'linux' },
       { name: 'VS Code', logo: 'vscode' }, { name: 'Postman', logo: 'postman' },
       { name: 'WSL' }, { name: 'Figma', logo: 'figma' },
+      { name: 'HTML', logo: 'html5' }, { name: 'CSS', logo: 'css3' }, { name: 'Framer Motion' },
     ],
   },
   {
-    name: 'AI, data and computer science', direction: 'left', duration: 81,
+    name: 'AI, data and systems', direction: 'right', duration: 70,
     skills: [
       { name: 'Scikit-learn', logo: 'scikitlearn' }, { name: 'Pandas', logo: 'pandas' },
       { name: 'NumPy', logo: 'numpy' }, { name: 'Matplotlib', logo: 'matplotlib' },
-      { name: 'LLMs' }, { name: 'Data Structures and Algorithms' },
+      { name: 'LLMs' },
       { name: 'Data Analysis' }, { name: 'Time-Series Forecasting' },
       { name: 'Machine Learning' }, { name: 'Generative AI' },
-      { name: 'Object-Oriented Programming' }, { name: 'Operating Systems' },
-      { name: 'Database Management Systems' }, { name: 'Computer Networks' },
-      { name: 'Computer Architecture' },
+      { name: 'Operating Systems' }, { name: 'Database Management Systems' },
     ],
   },
 ];
