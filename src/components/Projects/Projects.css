@@ -82,3 +82,23 @@
 }
 .showcase-next:hover { border-color: var(--project-accent); }
 .showcase-next span { font-family: system-ui, sans-serif; }
+
+.showcase-grid { position: relative; }
+.showcase-orbit-trigger {
+  position: absolute;
+  top: clamp(9rem, 22vw, 12rem);
+  inset-inline: 0;
+  height: 1px;
+  pointer-events: none;
+}
+.showcase-grid[data-project-entrance="waiting"] > .showcase-card,
+.real-world-projects[data-project-entrance="waiting"] .showcase-art { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-grid[data-project-entrance] > .showcase-card,
+  .real-world-projects[data-project-entrance] .showcase-art {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

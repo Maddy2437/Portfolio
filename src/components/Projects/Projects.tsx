@@ -1,7 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import { workUrl } from '../../config/portfolio';
 import { ProjectPreview } from './ProjectPreview';
 import { projects, resonanceDigital, type Project } from './projects';
+import { useProjectEntrance } from './useProjectEntrance';
 import './Projects.css';
 
 const marks = { blood: '♢', dsa: '‹/›', research: '⟡', runner: '▣', local: '⌘', resonance: '◇' };
@@ -20,6 +20,9 @@ export function ProjectStack({ project }: { project: Project }) {
 }
 
 export function Projects() {
+  const featured = useProjectEntrance<HTMLDivElement>('featured');
+  const resonance = useProjectEntrance<HTMLElement>('resonance');
+
   return <section id="projects" className="project-showcase" aria-labelledby="projects-title">
     <div className="project-showcase-inner">
       <header className="showcase-heading">
@@ -30,25 +33,22 @@ export function Projects() {
         </div>
         <a className="showcase-all" href={workUrl} target="_blank" rel="noreferrer">More on GitHub <span className="project-arrow-glyph" aria-hidden="true">↗</span></a>
       </header>
-      <div className="showcase-grid">
-        {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
+      <div className="showcase-grid" ref={featured}>
+        <span className="showcase-orbit-trigger" aria-hidden="true" />
+        {projects.map(project => <ProjectCard key={project.id} project={project} />)}
       </div>
-      <section id="real-world-projects" className="real-world-projects" aria-labelledby="real-world-title">
+      <section id="real-world-projects" className="real-world-projects" aria-labelledby="real-world-title" ref={resonance}>
         <h2 id="real-world-title">Real-World <em>Projects.</em></h2>
-        <ProjectCard project={resonanceDigital} index={0} />
+        <ProjectCard project={resonanceDigital} />
         <a className="showcase-next" href="#technical-skills">Technical Skills <span aria-hidden="true">↓</span></a>
       </section>
     </div>
   </section>;
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const reduced = useReducedMotion();
+function ProjectCard({ project }: { project: Project }) {
   const href = '#projects/' + project.id;
-  return <motion.article className={`showcase-card card--${project.visual}`} key={project.id}
-    initial={reduced ? false : { y: 12 }}
-    whileInView={{ y: 0 }} viewport={{ once: true, amount: .2 }}
-    transition={{ duration: .32, delay: (index % 2) * .07 }}>
+  return <article className={`showcase-card card--${project.visual}`}>
     <div className="showcase-copy">
       <span className="showcase-icon" aria-hidden="true">{marks[project.visual]}</span>
       <h3>{project.title}</h3>
@@ -63,5 +63,5 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <ProjectPreview project={project} />
       <span className="showcase-arrow" aria-hidden="true">↗</span>
     </a>
-  </motion.article>;
+  </article>;
 }
