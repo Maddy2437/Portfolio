@@ -4,9 +4,8 @@
   isolation: isolate;
   overflow: clip;
   scroll-margin-top: var(--nav-height);
-  padding: clamp(3.25rem, 5vw, 6rem) 6% clamp(4rem, 8vw, 8rem);
+  padding: var(--section-top-space) var(--section-gutter) clamp(8rem, 11vw, 12rem);
   border-top: 1px solid #154035;
-  background: radial-gradient(ellipse at 50% 105%, #064532 0%, transparent 43%), #03110e;
 }
 .hobbies-heading { max-width: 60rem; text-align: center; margin: 0 auto clamp(2rem, 3.5vw, 4rem); }
 .hobbies-kicker { display: flex; justify-content: center; align-items: center; gap: clamp(.65rem, 2vw, 2rem); color: var(--hobby-green); font-size: clamp(.75rem, 1.2vw, 1.1rem); font-weight: 700; letter-spacing: .13em; }
@@ -52,7 +51,6 @@
 }
 
 /* The outer cards tuck inward, following the shape of the central orbit. */
-.hobbies { padding: clamp(2rem, 2.6vw, 3.2rem) 6.5% clamp(8rem, 11vw, 12rem); }
 .hobbies-heading { margin-bottom: clamp(1.65rem, 2vw, 2.2rem); }
 .hobbies-kicker { text-transform: none; letter-spacing: 0; font-size: clamp(1rem, 1.35vw, 1.5rem); }
 .hobbies-heading h2 { margin-top: .65rem; font-size: clamp(2.2rem, 4.3vw, 4.8rem); }
@@ -78,10 +76,10 @@
 }
 .hobby-cube { --edge: 42cqw; }
 .hobby-connections { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #72ffda; stroke-width: 2; filter: drop-shadow(0 0 5px #00e6a0); pointer-events: none; }
-/* Keep the supplied artwork behind the content, aligned to both section edges. */
-.hobby-background { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+/* Blend the existing artwork into the shared page background before Contact. */
+.hobby-background { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; mask-image: linear-gradient(#000 91%, transparent); }
 @media (max-width: 850px) {
-  .hobby-background { inset: auto 0 0; height: auto; object-fit: contain; mask-image: linear-gradient(transparent, #000 60%); }
+  .hobby-background { inset: auto 0 0; height: auto; object-fit: contain; mask-image: linear-gradient(transparent, #000 60%, #000 91%, transparent); }
 }
 @media (min-width: 851px) {
   .hobby-column--left .hobby-card:is(:first-child,:last-child) { transform: translateX(12%); }

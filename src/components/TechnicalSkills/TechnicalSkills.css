@@ -5,22 +5,8 @@
   scroll-margin-top: var(--nav-height);
   padding: clamp(3rem, 5vw, 5.5rem) 3.4% clamp(2.4rem, 4vw, 4.75rem);
   color: #f5f7f6;
-  background: radial-gradient(ellipse at 0% 115%, #073a2b, transparent 40%), #03110e;
-  border-top: 1px solid #173a30;
+  background: radial-gradient(ellipse at 0% 115%, #073a2b, transparent 40%);
 }
-.technical-skills::before, .technical-skills::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: clamp(12rem, 24vw, 28rem);
-  aspect-ratio: 1;
-  border: 1px solid #047754;
-  border-radius: 50%;
-  background: radial-gradient(circle at 75% 72%, #00775124, transparent 68%);
-  pointer-events: none;
-}
-.technical-skills::before { top: -15rem; left: -12rem; }
-.technical-skills::after { top: -12rem; right: -15rem; }
 .technical-skills-heading { text-align: center; margin: 0 auto clamp(2rem, 3.25vw, 3.7rem); max-width: 65rem; }
 .skills-kicker { text-transform: uppercase; font-size: clamp(.8rem, 1.4vw, 1.35rem); letter-spacing: .1em; color: #acc8be; }
 .skills-kicker span, .technical-skills-heading em { color: #00e6a0; font-style: normal; }

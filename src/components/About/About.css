@@ -1,4 +1,4 @@
-.about-page { --mint:#00e6a0; --muted:#a5b0ac; color:#f5f7f6; background:#020b09; overflow:clip; }
+.about-page { --mint:#00e6a0; --muted:#a5b0ac; color:#f5f7f6; }
 .about-page em,.about-page strong,.about-closing b { color:var(--mint); font-style:normal; }
 .about-closing b { font-style:italic; font-size:1.6em; letter-spacing:-.14em; padding-right:.15em; }
 .about-band { padding:clamp(2rem,3.2vw,4rem) 5vw clamp(2rem,3.2vw,4rem) 8vw; border-bottom:1px solid #143328; position:relative; isolation:isolate; }
@@ -32,12 +32,11 @@
 .passion-card img { position:absolute; right:0; top:10%; width:80%; height:80%; object-fit:cover; z-index:-1; opacity:.7; mask-image:radial-gradient(ellipse at 75% 40%,black 15%,transparent 80%); }
 .passion-card:hover { border-color:var(--mint); box-shadow:0 4px 20px #00e6a014; }
 .corner-arrow { position:absolute; right:.7rem; top:.55rem; color:#65f5c2; }
-.about-closing { min-height:32vw; overflow:hidden; }
+.about-closing { min-height:32vw; border-bottom:0; }
 .about-closing blockquote { display:flex; gap:3vw; margin:3.2vw 8vw 3vw 11vw; font-size:clamp(1.35rem,2.6vw,3rem); line-height:1.25; }
 .about-closing blockquote p { border-left:1px solid #728e83; padding-left:3.5vw; font-style:italic; }
-.about-closing::after,.about-intro::before { content:''; position:absolute; width:45vw; height:45vw; border:1px solid #1c805e; border-radius:50%; z-index:-1; bottom:-38vw; left:-24vw; box-shadow:inset 0 0 3vw #007d5330; }
+.about-intro::before { content:''; position:absolute; width:45vw; height:45vw; border:1px solid #1c805e; border-radius:50%; z-index:-1; bottom:-38vw; left:-24vw; box-shadow:inset 0 0 3vw #007d5330; }
 .about-intro { overflow:hidden; }
-.about-closing::after { left:auto; right:-23vw; bottom:-32vw; }
 @media(max-width:950px){.about-row { grid-template-columns:1fr; }.about-row h2 br {display:none}}
 @media(max-width:650px){.about-band {padding:2rem 6vw;}.about-intro {grid-template-columns:1fr;gap:2.5rem;}.portrait-stage{margin-bottom:1.3rem;}.passion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;}.principle-grid{grid-template-columns:1fr;gap:.7rem;}.about-row h2 br{display:block}.about-closing blockquote{margin:2rem 0;gap:1rem;}.about-closing{min-height:19rem;}}
 @media(min-width:951px) { .about-row h2 { font-size:clamp(1.55rem,2.5vw,3rem); } .about-row h2 em { white-space:nowrap; } }

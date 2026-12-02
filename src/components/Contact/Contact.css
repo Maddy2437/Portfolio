@@ -4,16 +4,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: max(53rem, calc(100svh - var(--nav-height)));
   scroll-margin-top: var(--nav-height);
-  padding: clamp(2.35rem, 2.9vw, 3rem) 0 clamp(6rem, 13vw, 12.5rem);
+  padding: var(--section-top-space) var(--section-gutter) clamp(5rem, 7vw, 8rem);
   color: #f8fbfa;
-  background:
-    radial-gradient(ellipse at -3% 5%, #00644c 0, #00413178 6%, transparent 22%),
-    radial-gradient(ellipse at -5% 78%, #006147 0, #003e31a1 9%, transparent 27%),
-    radial-gradient(ellipse at 103% 91%, #006049 0, #003e3180 9%, transparent 27%),
-    radial-gradient(ellipse at 78% 27%, #003324 0, #051c1b 25%, transparent 55%),
-    #041516;
 }
 
 .contact-section::before,
@@ -35,7 +28,7 @@
 .contact-grid-texture {
   position: absolute;
   z-index: -1;
-  top: 0;
+  top: var(--section-top-space);
   right: 0;
   width: min(38rem, 40%);
   height: 31rem;
@@ -46,9 +39,8 @@
 }
 
 .contact-grid {
-  width: min(88%, 90rem);
+  max-width: 93rem;
   margin-inline: auto;
-  padding-inline-end: clamp(0rem, 1.85vw, 1.8rem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(2.25rem, 4.4vw, 4.5rem);
@@ -256,7 +248,7 @@
   .contact-lede { width: calc(100% + 1rem); max-width: 41rem; }
 }
 @media (max-width: 1000px) {
-  .contact-grid { width: 90%; padding-inline-end: .5rem; column-gap: 1.85rem; }
+  .contact-grid { column-gap: 1.85rem; }
   .contact-panel::before { transform: skewX(-8deg); inset: -1rem .65rem 1rem -.55rem; }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
@@ -265,8 +257,7 @@
   .contact-fields label:not(.contact-message) input { padding-inline-end: .4rem; font-size: .94rem; }
 }
 @media (max-width: 760px) {
-  .contact-grid { width: min(90%, 37rem); grid-template-columns: minmax(0, 1fr); padding-inline-end: 0; }
-  .contact-section { padding-bottom: 6.75rem; }
+  .contact-grid { max-width: 37rem; grid-template-columns: minmax(0, 1fr); }
   .contact-section::before { left: -17rem; }
   .contact-section::after { right: -17rem; }
   .contact-form-wrap { margin-top: 3rem; }
@@ -281,4 +272,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .contact-cta:hover:not(:disabled) { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-section [data-contact-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }

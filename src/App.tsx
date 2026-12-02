@@ -94,7 +94,7 @@ export default function App() {
         transition={{ duration: reduced ? 0 : .18 }} onAnimationComplete={positionPage}>
         {project ? <ProjectDetail project={project} /> : <>
           <a className="skip-link" href="#intro">Skip to introduction</a>
-          <main><Hero openPanel={openPanel} /><About /><Projects /><TechnicalSkills /><Achievements /><Hobbies /><Contact /></main>
+          <main><Hero openPanel={openPanel} /><div className="about-projects-flow"><About /><Projects /><TechnicalSkills /></div><Achievements /><Hobbies /><Contact /></main>
           <Footer onNavigate={navigateFromFooter} />
         </>}
       </motion.div>

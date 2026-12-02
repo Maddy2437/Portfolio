@@ -6,6 +6,8 @@
   --line: rgb(231 255 247 / 19%);
   --sans: 'DM Sans', Arial, sans-serif;
   --gutter: clamp(1.5rem, 7.18vw, 12rem);
+  --section-gutter: clamp(1rem, 6.5vw, 12rem);
+  --section-top-space: clamp(2rem, 2.6vw, 3.2rem);
   --nav-height: clamp(3.75rem, 3.8vw, 5rem);
   --transition: 160ms ease-out;
 }

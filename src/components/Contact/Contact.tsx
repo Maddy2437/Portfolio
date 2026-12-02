@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { contactEmail, linkedInProfile, links } from '../../config/portfolio';
 import { ContactIcon, type ContactIconName } from './ContactIcon';
 import { ContactForm } from './ContactForm';
+import { useContactEntrance } from './useContactEntrance';
 import './Contact.css';
 
 const assets = import.meta.glob<string>('../../assets/about/resume.pdf', { eager: true, query: '?url', import: 'default' });
@@ -16,29 +17,21 @@ const profiles: { label: string; icon: ContactIconName; url: string }[] = [
 ];
 
 export function Contact() {
-  const reduced = useReducedMotion();
-  function entrance(delay: number) {
-    return {
-      initial: reduced ? false as const : { opacity: 0, y: 14 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true, amount: .12 },
-      transition: { duration: reduced ? 0 : .45, delay: reduced ? 0 : delay },
-    };
-  }
+  const entrance = useContactEntrance();
 
   const resumeLabel = <><ContactIcon name="download" />Download Resume<ContactIcon name="external" /></>;
 
   return (
-    <section className="contact-section" id="contact" aria-labelledby="contact-title">
+    <section ref={entrance.ref} onFocusCapture={entrance.skip} className="contact-section" id="contact" aria-labelledby="contact-title">
       <div className="contact-grid-texture" aria-hidden="true" />
       <div className="contact-grid">
-        <motion.div className="contact-summary" {...entrance(0)}>
-          <p className="contact-label">07 — CONTACT</p>
-          <h2 id="contact-title">Let’s Build<br />Something <em>Together.</em></h2>
-          <p className="contact-lede">Have a project idea, collaboration opportunity, or just want to chat about tech, cubing or anything else? I’d love to hear from you!</p>
+        <div className="contact-summary">
+          <motion.p className="contact-label" {...entrance.item(0)}>07 — CONTACT</motion.p>
+          <motion.h2 id="contact-title" {...entrance.item(0)}>Let’s Build<br />Something <em>Together.</em></motion.h2>
+          <motion.p className="contact-lede" {...entrance.item(1)}>Have a project idea, collaboration opportunity, or just want to chat about tech, cubing or anything else? I’d love to hear from you!</motion.p>
           <ul className="contact-profiles">
-            {profiles.map(({ label, icon, url }) => (
-              <li key={label}>
+            {profiles.map(({ label, icon, url }, index) => (
+              <motion.li key={label} {...entrance.item(2 + index)}>
                 <a href={url} target={icon === 'email' ? undefined : '_blank'} rel={icon === 'email' ? undefined : 'noopener noreferrer'}>
                   <span className={`contact-icon contact-icon--${icon}`}><ContactIcon name={icon} /></span>
                   <span className="contact-profile-copy">
@@ -46,14 +39,14 @@ export function Contact() {
                   </span>
                   <span className="contact-external"><ContactIcon name="external" /></span>
                 </a>
-              </li>
+              </motion.li>
             ))}
           </ul>
           {resumeUrl
-            ? <a className="contact-cta contact-resume" href={resumeUrl} download>{resumeLabel}</a>
-            : <button className="contact-cta contact-resume" type="button" disabled aria-label="Download Resume (currently unavailable)" title="Resume currently unavailable">{resumeLabel}</button>}
-        </motion.div>
-        <motion.div className="contact-form-wrap" {...entrance(.12)}><ContactForm /></motion.div>
+            ? <motion.a className="contact-cta contact-resume" {...entrance.item(2 + profiles.length)} href={resumeUrl} download>{resumeLabel}</motion.a>
+            : <motion.button className="contact-cta contact-resume" {...entrance.item(2 + profiles.length)} type="button" disabled aria-label="Download Resume (currently unavailable)" title="Resume currently unavailable">{resumeLabel}</motion.button>}
+        </div>
+        <div className="contact-form-wrap"><ContactForm entrance={entrance.item} start={3 + profiles.length} /></div>
       </div>
     </section>
   );

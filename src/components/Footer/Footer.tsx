@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { contactEmail, linkedInProfile, links } from '../../config/portfolio';
 import { ContactIcon, type ContactIconName } from '../Contact/ContactIcon';
-import { FooterWaves } from './FooterWaves';
 import './Footer.css';
 
 const sections = [
@@ -23,7 +22,6 @@ export function Footer({ onNavigate }: { onNavigate: (section: string) => void }
 
   return (
     <footer id="footer" className="portfolio-footer">
-      <FooterWaves />
       <motion.div
         className="footer-content"
         initial={reducedMotion ? false : { opacity: .65 }}
@@ -56,10 +54,6 @@ export function Footer({ onNavigate }: { onNavigate: (section: string) => void }
               </li>
             ))}
           </ul>
-        </div>
-        <div className="footer-bottom">
-          <p>© 2026 Madhav Soni. All rights reserved.</p>
-          <p><span aria-hidden="true">&lt;/&gt;</span> Designed &amp; Built with passion.</p>
         </div>
       </motion.div>
     </footer>
