@@ -1,6 +1,5 @@
 .achievements {
   --award-accent: #15db8c;
-  --mint: var(--award-accent);
   overflow: clip;
   scroll-margin-top: var(--nav-height);
   padding: clamp(2.75rem, 3.2vw, 4rem) var(--section-gutter) clamp(4rem, 7.6vw, 8rem);
@@ -27,7 +26,7 @@
   letter-spacing: -.035em;
 }
 .achievements-heading em { color: var(--award-accent); font-style: normal; }
-.achievements-heading .about-typing { color: #c3c8c6; font-size: clamp(1rem, 1.42vw, 1.55rem); line-height: 1.45; }
+.achievements-intro { color: #c3c8c6; font-size: clamp(1rem, 1.42vw, 1.55rem); line-height: 1.45; }
 
 .achievement-panels {
   display: grid;
@@ -84,7 +83,7 @@
   .achievement-panel:first-child { grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .achievements-heading, .achievement-panel {
+  .achievement-panel {
     opacity: 1 !important;
     transform: none !important;
   }

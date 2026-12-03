@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { AboutTypewriter, createDirectionalEntrance, useAboutEntrance, useAboutViewport } from '../About/AboutEntrance';
+import { createDirectionalEntrance, useAboutEntrance, useAboutViewport } from '../About/AboutEntrance';
 import './Achievements.css';
 
 const groups = [
@@ -35,19 +35,16 @@ export function Achievements() {
   const cardAnimation = {
     variants: cardEntrance,
     initial: entrance.animate ? 'waiting' as const : false as const,
-    animate: entrance.finished ? 'arrived' as const : 'waiting' as const,
+    animate: !entrance.animate || entrance.started ? 'arrived' as const : 'waiting' as const,
   };
 
   return <section ref={entrance.animate ? viewport.ref : undefined} id="achievements" className="achievements" aria-labelledby="achievements-title">
     <div className="achievements-inner">
-      <motion.header className="achievements-heading"
-        initial={entrance.animate ? { opacity: 0, y: 14 } : false}
-        animate={!entrance.animate || entrance.started ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-        transition={{ duration: entrance.animate ? .38 : 0, ease: 'easeOut' }}>
+      <header className="achievements-heading">
         <p className="achievements-kicker"><span>05 —</span> ACHIEVEMENTS</p>
         <h2 id="achievements-title">Achievements &amp; <em>Awards</em></h2>
-        <AboutTypewriter text={introText} pending={!entrance.finished} started={entrance.started} onComplete={entrance.finish} />
-      </motion.header>
+        <p className="achievements-intro">{introText}</p>
+      </header>
       <div className="achievement-panels">
         {groups.map(({ title, entries }, index) => (
           <motion.article key={title} className="achievement-panel" {...cardAnimation} custom={index}>

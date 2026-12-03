@@ -60,7 +60,7 @@ export function createDirectionalEntrance(
     }),
     arrived: (index: number) => ({
       x: 0, opacity: 1,
-      transition: { duration: .55, delay: index * .5, ease: easeOut },
+      transition: { duration: .45, delay: index * .28, ease: easeOut },
     }),
   };
 }
