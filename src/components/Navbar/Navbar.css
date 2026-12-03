@@ -24,24 +24,14 @@
   inset: auto 3.5% 10px 9.5%;
   background: linear-gradient(90deg, #b8f4db14, #b8f4db1b 76%, transparent);
 }
-.monogram {
-  position: relative;
-  display: block;
+.nav-home {
   flex: none;
-  width: 3.55rem;
-  height: 3.25rem;
-  overflow: hidden;
+  font-size: clamp(.86rem, 1.1vw, 1.1rem);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color var(--transition);
 }
-.monogram img {
-  position: absolute;
-  width: 151px;
-  height: auto;
-  left: 50%;
-  top: 54%;
-  transform: translate(-50%, -50%);
-  transition: filter var(--transition);
-}
-.monogram:hover img, .monogram:focus-visible img { filter: brightness(1.18); }
+.nav-home:hover, .nav-home:focus-visible { color: #a7ffdd; }
 .nav-panel {
   align-self: flex-start;
   width: min(78vw, 82rem);

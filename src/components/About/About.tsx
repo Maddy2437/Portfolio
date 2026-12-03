@@ -30,7 +30,8 @@ function Label({ number, children }: { number: string; children: string }) {
   return <p className="about-label">{number} — {children}</p>;
 }
 const assets = import.meta.glob<string>('../../assets/about/*', { eager: true, query: '?url', import: 'default' });
-const portrait = Object.entries(assets).find(([path]) => /\/portrait\.(jpg|jpeg|png|webp)$/i.test(path))?.[1];
+const portrait = assets['../../assets/about/about-portrait.jpeg']
+  ?? Object.entries(assets).find(([path]) => /\/portrait\.(jpg|jpeg|png|webp)$/i.test(path))?.[1];
 const resume = assets['../../assets/about/resume.pdf'];
 export const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 
@@ -59,7 +60,7 @@ export function About() {
         onAnimationComplete={definition => {
           if (definition === 'arrived' && intro.started && !intro.finished) intro.finish();
         }}><div className="portrait-frame">
-        {portrait ? <img src={portrait} alt="Madhav Soni" /> : <span className="portrait-monogram" aria-label="Portrait pending">MS</span>}
+        {portrait && <img src={portrait} alt="Madhav Soni" />}
       </div></motion.div>
     </section>
     <section className="about-band about-row" id="beyond" ref={passionView.ref}>

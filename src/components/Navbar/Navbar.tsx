@@ -34,8 +34,8 @@ export function Navbar({ openPanel, activePanel }: { openPanel: OpenPanel; activ
     <header ref={headerRef} className="portfolio-navbar" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) dismiss();
     }}>
-      <a href="#intro" className="monogram" aria-label="Madhav Soni home" onClick={dismiss}>
-        <img src="/images/ms-orbit-logo.webp" alt="" width="480" height="270" />
+      <a href="#intro" className="nav-home" aria-label="Madhav Soni home" onClick={dismiss}>
+        Madhav Soni
       </a>
       <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
         aria-expanded={menuOpen} aria-controls="navigation" ref={toggleRef}
@@ -46,7 +46,7 @@ export function Navbar({ openPanel, activePanel }: { openPanel: OpenPanel; activ
       </button>
       <div className={'nav-panel' + (menuOpen ? ' is-open' : '')}>
         <nav id="navigation" className="nav-links" aria-label="Main">
-          {navigation.map(panel => (
+          {navigation.filter(panel => panel !== 'Leadership').map(panel => (
             <button className={'nav-item' + (panel === 'Contact' ? ' nav-item--contact' : '')} type="button" key={panel}
               aria-current={panel === activePanel ? 'location' : undefined}
               onClick={event => {

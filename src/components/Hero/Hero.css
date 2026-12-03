@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: calc(var(--nav-height) + 2.5rem) var(--gutter) clamp(6rem, 16vh, 11rem);
-  background: #010503;
+  background: #000;
 }
 .hero:focus { outline: none; }
 .hero-content {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
+import portrait from '../../assets/interests/portrait.webp';
 import { HobbyScenery } from './HobbyScenery';
-import { HobbyCube } from './HobbyCube';
 import { interests } from './interests';
 import './Hobbies.css';
 
@@ -12,58 +12,69 @@ for (let i = names.length - 1; i > 0; i--) {
 }
 let revealStarted = false;
 
+const portraitDuration = .55;
+const headingDelay = portraitDuration + .12;
+const cardDelay = headingDelay + .35;
+
+const portraitReveal: Variants = {
+  waiting: { opacity: 0, y: 12 },
+  revealed: { opacity: 1, y: 0, transition: { duration: portraitDuration, ease: 'easeOut' } },
+};
+
 const contentReveal: Variants = {
   waiting: { opacity: 0, y: 5 },
   revealed: (index: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: .5 + index * .25, duration: .22, ease: 'easeOut' },
+    transition: { delay: cardDelay + .5 + index * .25, duration: .22, ease: 'easeOut' },
   }),
 };
 
 export function Hobbies() {
   const reduced = useReducedMotion();
   const [eligible] = useState(() => !revealStarted && typeof IntersectionObserver !== 'undefined');
+  const [imageReady, setImageReady] = useState(false);
+  const image = useRef<HTMLImageElement>(null);
   const animate = eligible && !reduced;
-  const section = useRef<HTMLElement>(null);
-  const [revealOrder, setRevealOrder] = useState<ReadonlyMap<string, number> | null>(null);
+  const inView = useInView(image, { once: true, amount: .12, margin: '-60px 0px 0px 0px' });
+  const started = inView && imageReady;
+  const phase = started ? 'revealed' : 'waiting';
 
   useEffect(() => {
-    if (!animate || revealOrder || !section.current) return;
+    if (image.current?.complete) setImageReady(true);
+  }, []);
 
-    const observer = new IntersectionObserver(entries => {
-      const visible = new Set(entries.filter(entry => entry.isIntersecting && entry.intersectionRatio >= .15)
-        .map(entry => entry.target.getAttribute('data-hobby')));
-      if (!visible.size) return;
+  useEffect(() => {
+    if (animate && started) revealStarted = true;
+  }, [animate, started]);
 
-      observer.disconnect();
-      revealStarted = true;
-      const order = [...names.filter(name => visible.has(name)), ...names.filter(name => !visible.has(name))];
-      setRevealOrder(new Map(order.map((name, index) => [name, index])));
-    }, { threshold: .15, rootMargin: '-60px 0px 0px 0px' });
-
-    section.current.querySelectorAll('[data-hobby]').forEach(card => observer.observe(card));
-    return () => observer.disconnect();
-  }, [animate, revealOrder]);
-
-  return <section ref={section} id="hobbies" className="hobbies" aria-labelledby="hobbies-title">
-    <img className="hobby-background" src={import.meta.env.BASE_URL + 'images/hobbies-emerald-horizon.webp'} width="1670" height="941" alt="" loading="lazy" decoding="async" />
-    <header className="hobbies-heading">
+  return <section id="hobbies" className="hobbies" aria-labelledby="hobbies-title">
+    <motion.header className="hobbies-heading"
+      initial={animate ? { opacity: 0 } : false}
+      animate={{ opacity: !animate || started ? 1 : 0 }}
+      transition={{ duration: animate ? .33 : 0, delay: animate ? headingDelay : 0 }}>
       <p className="hobbies-kicker">Beyond Academics</p>
       <h2 id="hobbies-title">Interests &amp; <em>Hobbies</em></h2>
       <p>A mix of problem-solving, sports, exploration and creative pursuits that keep me curious, active and balanced.</p>
-    </header>
+    </motion.header>
     <div className="hobbies-layout">
-      <HobbyScenery />
-      <HobbyCube />
+      <HobbyScenery visible={!animate || started} delay={animate ? cardDelay : 0} />
+      <motion.img ref={image} className="hobby-portrait" src={portrait} alt="Madhav Soni"
+        variants={portraitReveal} initial={animate ? 'waiting' : false} animate={animate ? phase : 'revealed'}
+        onLoad={() => setImageReady(true)} onError={() => setImageReady(true)} />
       {interests.map((column, side) => <ul key={side} className={`hobby-column hobby-column--${side === 0 ? 'left' : 'right'}`}>
-        {column.map(({ name, description }) => <li key={name} className="hobby-card" data-hobby={name}>
-          <motion.div className="hobby-card-content" variants={contentReveal} custom={revealOrder?.get(name) ?? 0}
-            initial={animate ? 'waiting' : false} animate={animate && !revealOrder ? 'waiting' : 'revealed'}>
-            <h3>{name}</h3>
-            <p>{description}</p>
-          </motion.div>
-        </li>)}
+        {column.map(({ name, description }) => (
+          <motion.li key={name} className="hobby-card"
+            initial={animate ? { opacity: 0 } : false}
+            animate={{ opacity: !animate || started ? 1 : 0 }}
+            transition={{ duration: animate ? .34 : 0, delay: animate ? cardDelay : 0 }}>
+            <motion.div className="hobby-card-content" variants={contentReveal} custom={names.indexOf(name)}
+              initial={animate ? 'waiting' : false} animate={animate ? phase : 'revealed'}>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </motion.div>
+          </motion.li>
+        ))}
       </ul>)}
     </div>
   </section>;

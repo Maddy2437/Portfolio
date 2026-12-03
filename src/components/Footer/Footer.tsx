@@ -31,11 +31,8 @@ export function Footer({ onNavigate }: { onNavigate: (section: string) => void }
       >
         <div className="footer-row">
           <div className="footer-brand">
-            <span className="footer-mark"><img src="/images/ms-orbit-logo.webp" alt="" width="480" height="270" /></span>
-            <div className="footer-brand-copy">
-              <p className="footer-name">Madhav <span>Soni</span></p>
-              <p className="footer-tagline">Building at the intersection of code, systems and intelligence.</p>
-            </div>
+            <p className="footer-name">Madhav <span>Soni</span></p>
+            <p className="footer-tagline">Building at the intersection of code, systems and intelligence.</p>
           </div>
           <nav aria-label="Footer" className="footer-navigation">
             {sections.map(([label, section]) => (

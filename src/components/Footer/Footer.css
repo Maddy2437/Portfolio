@@ -30,28 +30,7 @@
 }
 .portfolio-footer::before { top: 0; }
 .portfolio-footer::after { bottom: 0; }
-.footer-brand { display: flex; align-items: center; min-width: 0; }
-.footer-mark {
-  position: relative;
-  width: clamp(3.25rem, 6.05vw, 8rem);
-  height: clamp(3.1rem, 4.8vw, 6rem);
-  flex: none;
-  overflow: hidden;
-}
-.footer-mark img {
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  width: clamp(9rem, 15vw, 19rem);
-  max-width: none;
-  height: auto;
-  transform: translate(-50%, -50%);
-}
-.footer-brand-copy {
-  border-inline-start: 1px solid #00d29675;
-  padding-inline-start: clamp(.65rem, 1.35vw, 2rem);
-  margin-inline-start: clamp(.55rem, 1.05vw, 1.65rem);
-}
+.footer-brand { min-width: 0; }
 .footer-name {
   font-size: clamp(1.25rem, 1.72vw, 2.2rem);
   font-weight: 700;
