@@ -4,7 +4,7 @@ import { ContactIcon, type ContactIconName } from '../Contact/ContactIcon';
 import './Footer.css';
 
 const sections = [
-  ['Home', 'intro'], ['About', 'about'], ['Projects', 'projects'], ['Leadership', 'leadership'],
+  ['Home', 'intro'], ['About', 'about'], ['Projects', 'projects'],
   ['Technical Skills', 'technical-skills'], ['Achievements', 'achievements'],
   ['Interests', 'hobbies'], ['Contact', 'contact'],
 ] as const;
