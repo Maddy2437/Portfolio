@@ -45,7 +45,7 @@ export default function App() {
     : 'About Me';
 
   function positionPage() {
-    if (section === 'beyond') document.getElementById('beyond')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+    if (about && section === 'beyond') document.getElementById('about-top')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (project) window.scrollTo({ top: 0, behavior: 'instant' });
     else if (base === 'real-world-projects' || projectsRoute) document.getElementById(base === 'real-world-projects' ? base : 'projects')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else if (skillsRoute) document.getElementById('technical-skills')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });

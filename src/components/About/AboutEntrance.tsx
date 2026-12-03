@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useInView, type Variants } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useInView, type Variants } from 'framer-motion';
 
-type Sequence = 'intro' | 'passions' | 'principles' | 'closing' | 'achievements';
+type Sequence = 'intro' | 'achievements';
 type Phase = 'waiting' | 'playing' | 'settled' | 'skipped';
 const played = new Set<Sequence>();
 const easeOut = [0.12, 0.82, 0.24, 1] as const;
@@ -63,38 +63,6 @@ export function createDirectionalEntrance(
       transition: { duration: .55, delay: index * .5, ease: easeOut },
     }),
   };
-}
-
-const cardEntrance = createDirectionalEntrance();
-
-export function AboutCardEntrance({ index, animate, started, onComplete, children }: {
-  index: number;
-  animate: boolean;
-  started: boolean;
-  onComplete?: () => void;
-  children: ReactNode;
-}) {
-  const slot = useRef<HTMLDivElement>(null);
-
-  if (!animate) return <>{children}</>;
-  return (
-    <div className="about-card-slot" ref={slot} data-entering="">
-      <motion.div
-        className="about-card-slide"
-        custom={index}
-        variants={cardEntrance}
-        initial="waiting"
-        animate={started ? 'arrived' : 'waiting'}
-        onAnimationComplete={definition => {
-          if (definition !== 'arrived') return;
-          slot.current?.removeAttribute('data-entering');
-          onComplete?.();
-        }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
 }
 
 export function AboutTypewriter({ text, highlight = '', pending, started, onComplete }: {
