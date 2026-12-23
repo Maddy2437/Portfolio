@@ -4,20 +4,20 @@
  */
 :root[data-theme="light"] {
   color-scheme: light;
-  --light-bg: #F7FAF8;
+  --light-bg: #FFFEFA;
   --light-card: #FFFFFF;
-  --light-secondary: #EDF4F0;
-  --light-text: #10251C;
+  --light-secondary: #F5F0E8;
+  --light-text: #26352D;
   --light-muted: #52665B;
-  --light-accent: #059669;
-  --light-accent-hover: #047857;
-  --light-border: #DCE8E0;
-  --light-highlight: #D1FAE5;
-  --light-shadow: 0 6px 22px color-mix(in srgb, var(--light-text) 7%, transparent);
+  --light-accent: #16845B;
+  --light-accent-hover: #116B49;
+  --light-border: #E8E1D6;
+  --light-highlight: #E7F3EC;
+  --light-shadow: 0 4px 18px color-mix(in srgb, var(--light-text) 6%, transparent);
   --light-ring: 0 0 0 3px var(--light-highlight);
   --space: var(--light-bg);
   --white: var(--light-text);
-  /* The darker emerald has 4.9–5.5:1 contrast on the light surfaces. */
+  /* Use the deeper emerald for text/focus on cream and soft accent surfaces. */
   --emerald: var(--light-accent-hover);
   --line: var(--light-border);
 }
@@ -39,7 +39,7 @@
 }
 
 /* Hero, including the static fallback and the existing particle canvas. */
-:root[data-theme="light"] .hero { background: radial-gradient(ellipse at 75% 75%, var(--light-secondary), transparent 65%), var(--light-bg); }
+:root[data-theme="light"] .hero { background: var(--light-bg); }
 :root[data-theme="light"] .particle-name { color: var(--light-text); text-shadow: none; }
 :root[data-theme="light"] .particle-name-text span { color: var(--light-accent-hover); text-shadow: none; }
 :root[data-theme="light"] .particle-name[data-animated="true"] canvas { filter: none; }
@@ -51,11 +51,14 @@
 :root[data-theme="light"] .social-divider { background: var(--light-border); }
 :root[data-theme="light"] .social-link span { text-decoration-color: var(--light-accent); }
 :root[data-theme="light"] .button--primary,
-:root[data-theme="light"] .contact-cta { background: var(--light-accent-hover); color: var(--light-card); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .contact-cta { background: var(--light-accent); color: var(--light-card); box-shadow: var(--light-shadow); }
 :root[data-theme="light"] .button--primary:hover,
-:root[data-theme="light"] .contact-cta:hover:not(:disabled) { background: var(--light-highlight); color: var(--light-accent-hover); box-shadow: var(--light-ring); filter: none; }
+:root[data-theme="light"] .contact-cta:hover:not(:disabled) { background: var(--light-accent-hover); color: var(--light-card); box-shadow: var(--light-shadow); filter: none; }
 :root[data-theme="light"] .button--secondary { background: var(--light-card); border-color: var(--light-accent); color: var(--light-accent-hover); }
 :root[data-theme="light"] .button--secondary:hover { background: var(--light-highlight); border-color: var(--light-accent-hover); }
+
+/* The original document order is preserved: About is cream, followed by ivory Projects. */
+:root[data-theme="light"] .about-page { background: var(--light-secondary); }
 
 /* About and the existing orbit decorations */
 :root[data-theme="light"] .about-projects-flow::before,
@@ -65,7 +68,7 @@
 /* Projects, real-world projects and case studies. Media retains original colors. */
 :root[data-theme="light"] .project-showcase,
 :root[data-theme="light"] .project-detail { --project-accent: var(--light-accent-hover); }
-:root[data-theme="light"] .project-showcase { color: var(--light-text); }
+:root[data-theme="light"] .project-showcase { color: var(--light-text); background: var(--light-bg); }
 :root[data-theme="light"] .showcase-heading em,
 :root[data-theme="light"] .real-world-projects h2 em { color: var(--light-accent); }
 :root[data-theme="light"] .showcase-heading p:not(.showcase-kicker),
@@ -78,10 +81,20 @@
 :root[data-theme="light"] .showcase-icon,
 :root[data-theme="light"] .card--blood .showcase-icon,
 :root[data-theme="light"] .showcase-arrow { color: var(--light-accent-hover); border-color: var(--light-border); background: var(--light-highlight); }
-:root[data-theme="light"] .project-stack li { color: var(--light-text); border-color: var(--light-border); background: var(--light-secondary); }
+:root[data-theme="light"] .project-stack li { color: var(--light-text); border-color: var(--light-border); background: var(--light-highlight); }
 :root[data-theme="light"] .showcase-all:hover,
 :root[data-theme="light"] .showcase-links a:hover { color: var(--light-accent-hover); background: var(--light-highlight); }
-:root[data-theme="light"] .real-world-projects { border-color: var(--light-border); }
+/* Real-world work is nested inside Projects. Paint a full-width cream band
+ * through the parent’s existing bottom padding without changing the grid or spacing. */
+:root[data-theme="light"] .real-world-projects { position: relative; isolation: isolate; border-color: var(--light-border); background: var(--light-secondary); }
+:root[data-theme="light"] .real-world-projects::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100% - 100vw) / 2) calc(-1 * clamp(3.5rem, 6vw, 7rem));
+  background: var(--light-secondary);
+  pointer-events: none;
+}
 :root[data-theme="light"] .project-preview { border-color: var(--light-border); box-shadow: var(--light-shadow); background: var(--light-secondary); color: var(--light-text); }
 :root[data-theme="light"] .preview-dashboard header,
 :root[data-theme="light"] .preview-resonance header { border-color: var(--light-border); }
@@ -110,7 +123,7 @@
 :root[data-theme="light"] .artwork-hotspot[href]:focus-visible { outline-color: var(--light-accent); }
 
 /* Skills: restore the authentic dark GitHub/Express logos on white. */
-:root[data-theme="light"] .technical-skills { color: var(--light-text); background: var(--light-secondary); }
+:root[data-theme="light"] .technical-skills { color: var(--light-text); background: var(--light-bg); }
 :root[data-theme="light"] .skills-kicker,
 :root[data-theme="light"] .technical-skills-heading > p:last-child { color: var(--light-muted); }
 :root[data-theme="light"] .skills-kicker span,
@@ -124,7 +137,7 @@
 :root[data-theme="light"] .skill-controls button:hover { background: var(--light-highlight); border-color: var(--light-accent-hover); color: var(--light-accent-hover); }
 
 /* Achievements and professional experience */
-:root[data-theme="light"] .achievements { --award-accent: var(--light-accent-hover); background: var(--light-bg); }
+:root[data-theme="light"] .achievements { --award-accent: var(--light-accent-hover); background: var(--light-secondary); }
 :root[data-theme="light"] .achievements-heading::after,
 :root[data-theme="light"] .achievement-panel h3::before,
 :root[data-theme="light"] .achievement-panel li::before { background: var(--light-accent); }
@@ -136,7 +149,7 @@
 :root[data-theme="light"] .achievement-panel li + li { border-color: var(--light-border); }
 
 /* Interests and hobbies */
-:root[data-theme="light"] .hobbies { background: var(--light-secondary); }
+:root[data-theme="light"] .hobbies { background: var(--light-bg); }
 :root[data-theme="light"] .hobbies-heading p:last-child,
 :root[data-theme="light"] .hobby-card p { color: var(--light-muted); }
 :root[data-theme="light"] .hobby-card { border-color: var(--light-border); background: var(--light-card); box-shadow: var(--light-shadow); }
@@ -144,7 +157,7 @@
 :root[data-theme="light"] .hobby-connections { stroke: var(--light-accent); opacity: .5; }
 
 /* Contact: preserve every field, icon, animation and submission state. */
-:root[data-theme="light"] .contact-section { --contact-accent: var(--light-accent-hover); --contact-border: var(--light-accent); background: var(--light-bg); color: var(--light-text); }
+:root[data-theme="light"] .contact-section { --contact-accent: var(--light-accent-hover); --contact-border: var(--light-accent); background: var(--light-bg); color: var(--light-text); box-shadow: inset 0 1px var(--light-border); }
 :root[data-theme="light"] .contact-section::before,
 :root[data-theme="light"] .contact-section::after { border-top-color: var(--light-border); box-shadow: none; }
 :root[data-theme="light"] .contact-grid-texture { background-image: linear-gradient(var(--light-border) 1px, transparent 1px), linear-gradient(90deg, var(--light-border) 1px, transparent 1px); }
@@ -174,13 +187,21 @@
 :root[data-theme="light"] .contact-feedback[role="status"] { color: var(--light-accent-hover); }
 :root[data-theme="light"] .contact-cta:disabled { background: var(--light-secondary); color: var(--light-muted); }
 
-/* Footer + any existing dialogs */
-:root[data-theme="light"] .portfolio-footer { --footer-emerald: var(--light-accent-hover); --footer-line: var(--light-border); background: var(--light-secondary); color: var(--light-text); }
-:root[data-theme="light"] .footer-tagline { color: var(--light-muted); }
-:root[data-theme="light"] .footer-socials { border-color: var(--light-border); }
-:root[data-theme="light"] .footer-socials a { background: var(--light-card); border-color: var(--light-border); color: var(--light-accent-hover); }
+/* Restrained forest-green footer using the palette's primary text as its surface. */
+:root[data-theme="light"] .portfolio-footer {
+  --footer-emerald: var(--light-highlight);
+  --footer-line: var(--light-muted);
+  --emerald: var(--light-highlight);
+  background: var(--light-text);
+  color: var(--light-bg);
+}
+:root[data-theme="light"] .footer-tagline { color: var(--light-secondary); }
+:root[data-theme="light"] .footer-socials { border-color: var(--light-muted); }
+:root[data-theme="light"] .footer-socials a { background: transparent; border-color: var(--light-border); color: var(--light-bg); }
 :root[data-theme="light"] .footer-socials a:hover,
-:root[data-theme="light"] .footer-socials a:focus-visible { border-color: var(--light-accent); background: var(--light-highlight); box-shadow: none; }
+:root[data-theme="light"] .footer-socials a:focus-visible { border-color: var(--light-highlight); background: var(--light-highlight); color: var(--light-text); box-shadow: none; }
+
+/* Any existing dialogs */
 :root[data-theme="light"] .portfolio-dialog { background: var(--light-card); border-color: var(--light-border); box-shadow: var(--light-shadow); }
 :root[data-theme="light"] .portfolio-dialog::backdrop { background: color-mix(in srgb, var(--light-text) 55%, transparent); }
 :root[data-theme="light"] .panel-body p { color: var(--light-muted); }
@@ -189,7 +210,7 @@
 /* Only during an explicit switch: cross-fade colors, not layouts or animation transforms. */
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme-switching] :is(body, .portfolio-navbar, .nav-panel, .hero, .particle-name,
-    .about-projects-flow, .project-showcase, .showcase-card, .project-stack li,
+    .about-projects-flow, .about-page, .project-showcase, .real-world-projects, .showcase-card, .project-stack li,
     .technical-skills, .skill-track, .achievements, .achievement-panel, .hobbies, .hobby-card,
     .contact-section, .contact-panel, .contact-field, .contact-icon, .portfolio-footer,
     .theme-toggle, .project-detail, .portfolio-dialog, .button, .contact-cta) {

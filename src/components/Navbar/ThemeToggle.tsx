@@ -16,7 +16,7 @@ function applyTheme(theme: Theme) {
     transitionTimer = window.setTimeout(() => delete root.dataset.themeSwitching, 240);
   }
   root.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F7FAF8' : '#020805');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#FFFEFA' : '#020805');
   try {
     localStorage.setItem(storageKey, theme);
   } catch {
