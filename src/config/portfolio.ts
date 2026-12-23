@@ -14,7 +14,7 @@ export const linkedInProfile = 'https://www.linkedin.com/in/madhav-pawankumar-so
 export const links: PortfolioLinks = {
   github: 'https://github.com/Maddy2437',
   linkedIn: import.meta.env.VITE_LINKEDIN_URL || linkedInProfile,
-  email: import.meta.env.VITE_CONTACT_EMAIL || contactEmail,
+  email: contactEmail,
 };
 
 export const workUrl = links.github + '?tab=repositories';

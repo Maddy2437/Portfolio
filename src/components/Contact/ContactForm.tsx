@@ -2,11 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import type { ContactEntranceItem } from './useContactEntrance';
 import { ContactIcon } from './ContactIcon';
-import { contactDraft, contactEndpoint, deliverContact, type ContactMessage } from './delivery';
+import { contactDeliveryConfigured, deliverContact, type ContactMessage } from './delivery';
 
-type Submission =
-  | { state: 'idle' | 'sending' | 'sent' }
-  | { state: 'error' | 'draft'; href: string };
+type Submission = { state: 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured' };
 
 export function ContactForm({ entrance, start }: { entrance: ContactEntranceItem; start: number }) {
   const [submission, setSubmission] = useState<Submission>({ state: 'idle' });
@@ -19,23 +17,27 @@ export function ContactForm({ entrance, start }: { entrance: ContactEntranceItem
     if (pending.current) return;
 
     const form = event.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     const data = new FormData(form);
     const message: ContactMessage = {
       name: String(data.get('name') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
       message: String(data.get('message') ?? '').trim(),
     };
-    for (const key of ['name', 'message'] as const) {
-      if (message[key]) continue;
-      const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement;
-      field.setCustomValidity(key === 'name' ? 'Enter your name.' : 'Enter a message.');
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email);
+    const invalid = !message.name ? 'name' : !emailValid ? 'email' : !message.message ? 'message' : null;
+    if (invalid) {
+      const field = form.elements.namedItem(invalid) as HTMLInputElement | HTMLTextAreaElement;
+      field.setCustomValidity(invalid === 'name' ? 'Enter your name.' : invalid === 'email' ? 'Enter a valid email address.' : 'Enter a message.');
       field.reportValidity();
       return;
     }
 
-    const href = contactDraft(message);
-    if (!contactEndpoint) {
-      setSubmission({ state: 'draft', href });
+    if (!contactDeliveryConfigured) {
+      setSubmission({ state: 'unconfigured' });
       return;
     }
 
@@ -44,12 +46,12 @@ export function ContactForm({ entrance, start }: { entrance: ContactEntranceItem
     setSubmission({ state: 'sending' });
     const timeout = window.setTimeout(() => controller.abort(), 15_000);
     try {
-      await deliverContact(contactEndpoint, message, controller.signal);
+      await deliverContact(message, controller.signal);
       if (!form.isConnected) return;
       form.reset();
       setSubmission({ state: 'sent' });
     } catch {
-      if (form.isConnected) setSubmission({ state: 'error', href });
+      if (form.isConnected) setSubmission({ state: 'error' });
     } finally {
       window.clearTimeout(timeout);
       pending.current = null;
@@ -79,7 +81,8 @@ export function ContactForm({ entrance, start }: { entrance: ContactEntranceItem
           <motion.label {...entrance(start + 2)}>
             <span>Your Email</span>
             <span className="contact-field"><ContactIcon name="email" />
-              <input type="email" name="email" placeholder="Enter your email" autoComplete="email" required maxLength={254} />
+              <input type="email" name="email" placeholder="Enter your email" autoComplete="email" required maxLength={254}
+                onInput={event => event.currentTarget.setCustomValidity('')} />
             </span>
           </motion.label>
           <motion.label className="contact-message" {...entrance(start + 3)}>
@@ -91,14 +94,12 @@ export function ContactForm({ entrance, start }: { entrance: ContactEntranceItem
           </motion.label>
         </fieldset>
         <motion.button className="contact-cta contact-send" {...entrance(start + 4)} type="submit" disabled={sending}>
-          <ContactIcon name="send" />{sending ? 'Sending…' : 'Send Message'}<ContactIcon name="arrow" />
+          <ContactIcon name="send" />{sending ? 'Sending Message...' : 'Send Message'}<ContactIcon name="arrow" />
         </motion.button>
-        {submission.state === 'sent' && <p className="contact-feedback" role="status">Message sent. Thanks for reaching out!</p>}
-        {(submission.state === 'error' || submission.state === 'draft') && (
-          <p className="contact-feedback" role={submission.state === 'error' ? 'alert' : 'status'}>
-            {submission.state === 'error' ? 'Delivery could not be confirmed. ' : 'Direct delivery is unavailable. '}
-            <a href={submission.href}>Open your draft in your email app</a>.
-          </p>
+        {submission.state === 'sent' && <p className="contact-feedback" role="status">Message sent successfully! I'll get back to you soon.</p>}
+        {submission.state === 'error' && <p className="contact-feedback" role="alert">Unable to send your message. Please try again.</p>}
+        {submission.state === 'unconfigured' && (
+          <p className="contact-feedback" role="alert">Unable to send your message. Please try again. Email delivery is not configured yet; you can use the email address shown on this page instead.</p>
         )}
       </form>
     </div>

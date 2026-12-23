@@ -60,9 +60,9 @@ export const projects: Project[] = [
     screenshot: 'last-signal-night.png',
     caseStudy: [
       ['Gameplay', 'Explore an abandoned street, walk or sprint in eight directions, collect supplies, manage inventory and survival stats, use a flashlight, rest in a safehouse and tune an emergency radio. A journal and surveyed map track discoveries.'],
-      ['Scene management', 'Phaser manages boot, preload, cinematic intro, menu and world scenes. Modular movement, interaction, inventory, day–night and other systems keep world logic separate from the React interface.'],
+      ['Scene management', 'Phaser manages boot, preload, cinematic intro, menu and world scenes; React and Tailwind CSS handle the surrounding interface and Vite builds the browser application. Modular TypeScript systems separate world logic, inventories and interactions. Scene-scoped WASD, arrow and Shift input is reset on blur and removed during shutdown.'],
       ['Lifecycle and persistence', 'Deferred initialization and asynchronous Phaser teardown address React StrictMode remount races and DOM listener leaks. Versioned LocalStorage checkpoints support validation, V1-to-V2 migration, recovery, Continue and New Game.'],
-      ['Testing and scope', 'Playwright regression tests cover movement, collisions, interactions, persistence, scene changes and lifecycle cleanup. The current playable release is a single exploration slice with campaign infrastructure, not a completed five-chapter game.'],
+      ['Testing and scope', 'Playwright regression tests cover keyboard movement, collisions, interactions, persistence, scene changes and lifecycle cleanup. Timing checks compare 30 FPS, 60 FPS and larger simulation deltas, and the development log records browser frame sampling. The current playable release is a single exploration slice with campaign infrastructure, not a completed five-chapter game.'],
     ],
   },
 ];
@@ -84,13 +84,14 @@ export const resonanceDigital: Project = {
 export const nutri5d: Project = {
   id: 'nutri5d', title: 'Nutri5D — Billing & Inventory Management System', category: 'Real-world business software', visual: 'nutri5d',
   description: 'A centralized full-stack business management application adopted by Nutri5D for daily billing, stock and financial operations.',
-  stack: ['React', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM'],
+  stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM', 'Playwright'],
   github: 'https://github.com/Maddy2437/Nutri5D',
   screenshot: 'nutri5d-daily-closing.png',
   caseStudy: [
-    ['The problem', 'Small businesses often manage billing, inventory, customers, suppliers, purchases and financial records through disconnected tools or manual processes. This makes daily operations inefficient and business records difficult to keep accurate.'],
+    ['The problem', 'Small businesses often manage billing, inventory, customers, suppliers, purchases and financial records through disconnected tools or manual processes. Disconnected workflows make stock difficult to track, increase billing-error risk and make business records difficult to keep accurate.'],
     ['The solution', 'A centralized full-stack application adopted and actively used by Nutri5D for business operations, combining inventory and SKU management, billing and invoice generation, customer and supplier management, purchases, daily financial summaries and cash reconciliation.'],
-    ['Engineering the application', 'React provides the interactive operator workspace. Node.js and Express.js serve the API and business rules. Prisma ORM maps typed data models and migrations to PostgreSQL, which stores customer, invoice, stock and financial records consistently.'],
+    ['Business workflows', 'Inventory and SKU management centralize products and stock levels. Billing generates invoices and maintains transaction history; customer records link to invoices. Supplier and purchase records track incoming stock, and daily sales summaries and cash reconciliation consolidate operational finances.'],
+    ['Engineering the application', 'React and TypeScript provide the interactive operator workspace. Node.js and Express.js serve the API and business rules. Prisma ORM maps typed data models and migrations to PostgreSQL, which stores customer, invoice, stock and financial records consistently.'],
     ['Reliability', 'Request keys, PostgreSQL advisory and ordered row locks, and atomic transactions make checkout replay-safe and keep invoices and stock changes consistent. Cancellation restores stock and records refunds; Playwright covers browser workflows.'],
   ],
 };

@@ -31,7 +31,9 @@
 .achievement-panels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "academic experience" "awards experience";
+  grid-template-rows: auto auto;
+  align-items: start;
   column-gap: clamp(1rem, 2.15vw, 2.5rem);
   row-gap: clamp(1rem, 1.55vw, 1.8rem);
 }
@@ -42,7 +44,9 @@
   padding: clamp(1.1rem, 1.55vw, 1.8rem) clamp(1.1rem, 2.65vw, 3rem);
   background: #0a1512;
 }
-.achievement-panel:first-child { grid-row: span 2; }
+.achievement-panel:nth-child(1) { grid-area: academic; }
+.achievement-panel:nth-child(2) { grid-area: awards; }
+.achievement-panel:nth-child(3) { grid-area: experience; }
 .achievement-panel h3 {
   display: flex;
   align-items: center;
@@ -79,8 +83,11 @@
 .achievement-panel:not(:first-child) li { padding-block: .9em; }
 
 @media (max-width: 700px) {
-  .achievement-panels { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .achievement-panel:first-child { grid-row: auto; }
+  .achievement-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "academic" "awards" "experience";
+    grid-template-rows: auto auto auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .achievement-panel {

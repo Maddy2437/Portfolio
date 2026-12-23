@@ -6,11 +6,11 @@ const groups = [
   {
     title: 'Academic Achievements',
     entries: [
-      ['JEE Main', 'Percentile: 98.92%'],
       ['MHT-CET 2024', '100 percentile'],
+      ['MHT-CET Rank', '11th rank across Maharashtra'],
+      ['JEE Main', 'Percentile: 98.92%'],
       ['Class XII', 'Percentage: 97.60%'],
       ['Class X', 'Percentage: 98.20%'],
-      ['MHT-CET Rank', '11th rank across Maharashtra'],
     ],
   },
   {

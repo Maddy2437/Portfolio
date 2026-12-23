@@ -3,4 +3,6 @@ dist/
 .sites-runtime/
 *.log
 
-.env.local
+.env
+.env.*
+!.env.example

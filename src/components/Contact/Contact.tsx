@@ -5,8 +5,8 @@ import { ContactForm } from './ContactForm';
 import { useContactEntrance } from './useContactEntrance';
 import './Contact.css';
 
-const assets = import.meta.glob<string>('../../assets/about/resume.pdf', { eager: true, query: '?url', import: 'default' });
-const resumeUrl = import.meta.env.VITE_RESUME_URL?.trim() || assets['../../assets/about/resume.pdf'];
+const resumeFilename = 'Madhav_Soni_Resume.pdf';
+const resumeUrl = import.meta.env.BASE_URL + resumeFilename;
 
 const profiles: { label: string; icon: ContactIconName; url: string; display?: string }[] = [
   { label: 'Email', icon: 'email', url: contactUrl },
@@ -43,9 +43,7 @@ export function Contact() {
               </motion.li>
             ))}
           </ul>
-          {resumeUrl
-            ? <motion.a className="contact-cta contact-resume" {...entrance.item(2 + profiles.length)} href={resumeUrl} download>{resumeLabel}</motion.a>
-            : <motion.button className="contact-cta contact-resume" {...entrance.item(2 + profiles.length)} type="button" disabled aria-label="Download Resume (currently unavailable)" title="Resume currently unavailable">{resumeLabel}</motion.button>}
+          <motion.a className="contact-cta contact-resume" {...entrance.item(2 + profiles.length)} href={resumeUrl} download={resumeFilename}>{resumeLabel}</motion.a>
         </div>
         <div className="contact-form-wrap"><ContactForm entrance={entrance.item} start={3 + profiles.length} /></div>
       </div>
