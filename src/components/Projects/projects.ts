@@ -2,12 +2,13 @@ export interface Project {
   id: string;
   title: string;
   category: string;
-  visual: 'blood' | 'dsa' | 'research' | 'runner' | 'local' | 'resonance';
+  visual: 'blood' | 'dsa' | 'kernelx' | 'last-signal' | 'local' | 'resonance' | 'nutri5d';
   description: string;
   stack: string[];
   github?: string;
   demo?: string;
   showcase?: string;
+  screenshot?: string;
   caseStudy: [heading: string, copy: string][];
 }
 
@@ -37,41 +38,70 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'somatic-mosaicism', title: 'Somatic Mosaicism', category: 'Computational research', visual: 'research',
-    description: 'Exploring how to distinguish low-frequency genetic variants from noise in sequencing data.',
-    stack: ['Computational Biology', 'Genomic Data Analysis'],
+    id: 'kernelx', title: 'KERNELX', category: 'Operating systems & systems engineering', visual: 'kernelx',
+    description: 'An interactive real-time operating system simulator with CPU scheduling, process management, virtual memory and execution visualization.',
+    stack: ['C++20', 'WebAssembly', 'Emscripten', 'React', 'TypeScript', 'GoogleTest'],
+    github: 'https://github.com/Maddy2437/OS_Simulator',
+    demo: 'https://os-simulator-lvkw.vercel.app/#overview',
+    screenshot: 'kernelx-dashboard.png',
     caseStudy: [
-      ['Research question', 'When a variant is present in only a small fraction of cells, what distinguishes a real signal from sequencing and measurement noise?'],
-      ['Research focus', 'The project explores how sparse evidence and background noise affect confidence in low-frequency variant calls. The focus is on the computational analysis and its limits.'],
+      ['The engine', 'A deterministic C++20 discrete-event engine orders events by simulated timestamp and insertion sequence. Emscripten compiles it to WebAssembly, and a dedicated browser worker runs the simulator independently of the React interface.'],
+      ['Scheduling and processes', 'Compare FCFS, non-preemptive SJF, SRTF, Round Robin, non-preemptive Priority and preemptive Priority. Inspect admission, dispatch, I/O blocking, termination, process control blocks, ready queues and interactive Gantt charts.'],
+      ['Virtual memory and debugging', 'Explore per-process page tables, address translation, permissions, page faults, a process-tagged TLB and FIFO, LRU and Optimal page replacement. Checkpoint-based time travel supports stepping, seeking, replay and branching.'],
+      ['Verification', 'The repository documents 205 native GoogleTest cases, 29 frontend tests, 1,200 scheduling oracle cases and 300 paging runs. The simulator models one CPU and advances in virtual time rather than operating as a real kernel.'],
     ],
   },
   {
-    id: 'void-runner', title: 'VOID RUNNER', category: 'Browser game', visual: 'runner',
-    description: 'A fast-paced browser endless runner with a retro arcade aesthetic.',
-    stack: ['Phaser 3', 'TypeScript', 'Vite'],
-    showcase: 'void-runner.webp',
+    id: 'last-signal', title: 'LAST SIGNAL', category: 'Browser survival & exploration game', visual: 'last-signal',
+    description: 'A top-down 2D exploration game with survival mechanics, interactive objects, a day–night cycle and persistent checkpoints.',
+    stack: ['React', 'Vite', 'TypeScript', 'Phaser 3', 'Tailwind CSS', 'LocalStorage', 'Playwright'],
+    github: 'https://github.com/Maddy2437/Last_signal',
+    demo: 'https://lastsignal-sigma.vercel.app/',
+    screenshot: 'last-signal-night.png',
     caseStudy: [
-      ['The concept', 'A browser arcade runner built around a simple loop: keep moving, react to obstacles and try to beat your last run.'],
-      ['The design', 'A dark horizon, clear obstacle silhouettes and restrained neon accents make the moving playfield easy to read.'],
+      ['Gameplay', 'Explore an abandoned street, walk or sprint in eight directions, collect supplies, manage inventory and survival stats, use a flashlight, rest in a safehouse and tune an emergency radio. A journal and surveyed map track discoveries.'],
+      ['Scene management', 'Phaser manages boot, preload, cinematic intro, menu and world scenes. Modular movement, interaction, inventory, day–night and other systems keep world logic separate from the React interface.'],
+      ['Lifecycle and persistence', 'Deferred initialization and asynchronous Phaser teardown address React StrictMode remount races and DOM listener leaks. Versioned LocalStorage checkpoints support validation, V1-to-V2 migration, recovery, Continue and New Game.'],
+      ['Testing and scope', 'Playwright regression tests cover movement, collisions, interactions, persistence, scene changes and lifecycle cleanup. The current playable release is a single exploration slice with campaign infrastructure, not a completed five-chapter game.'],
     ],
   },
 ];
 
 export const resonanceDigital: Project = {
   id: 'resonance-digital', title: 'Resonance Digital', category: 'Company website', visual: 'resonance',
-  description: 'The website for Resonance Digital LLP, showcasing its products, services and work.',
-  stack: ['React', 'TypeScript', 'Vite', 'Tailwind'],
+  description: 'Company website developed during my two-month full-stack development internship at Resonance Digital LLP.',
+  stack: ['React', 'TypeScript', 'React Router', 'Tailwind CSS', 'EmailJS', 'Cloudinary'],
   github: 'https://github.com/Maddy2437/Resonance_website',
   demo: 'https://resonancedigital.in/',
   showcase: 'resonance-digital.webp',
   caseStudy: [
     ['The goal', 'Give visitors a clear place to learn what Resonance Digital offers and explore its work.'],
-    ['The website', 'The site brings the company’s products and services together in a responsive React interface, with a contact flow for inquiries.'],
+    ['Internship work', 'Developed responsive service pages, reusable layouts and navigation with React, TypeScript, React Router and Tailwind CSS (May–July 2026).'],
+    ['Integrations and deployment', 'Integrated validated EmailJS contact forms and responsive Cloudinary media, and deployed the website using Git and Vercel.'],
   ],
 };
 
+export const nutri5d: Project = {
+  id: 'nutri5d', title: 'Nutri5D — Billing & Inventory Management System', category: 'Real-world business software', visual: 'nutri5d',
+  description: 'A centralized full-stack business management application adopted by Nutri5D for daily billing, stock and financial operations.',
+  stack: ['React', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM'],
+  github: 'https://github.com/Maddy2437/Nutri5D',
+  screenshot: 'nutri5d-daily-closing.png',
+  caseStudy: [
+    ['The problem', 'Small businesses often manage billing, inventory, customers, suppliers, purchases and financial records through disconnected tools or manual processes. This makes daily operations inefficient and business records difficult to keep accurate.'],
+    ['The solution', 'A centralized full-stack application adopted and actively used by Nutri5D for business operations, combining inventory and SKU management, billing and invoice generation, customer and supplier management, purchases, daily financial summaries and cash reconciliation.'],
+    ['Engineering the application', 'React provides the interactive operator workspace. Node.js and Express.js serve the API and business rules. Prisma ORM maps typed data models and migrations to PostgreSQL, which stores customer, invoice, stock and financial records consistently.'],
+    ['Reliability', 'Request keys, PostgreSQL advisory and ordered row locks, and atomic transactions make checkout replay-safe and keep invoices and stock changes consistent. Cancellation restores stock and records refunds; Playwright covers browser workflows.'],
+  ],
+};
+
+export const realWorldProjects = [resonanceDigital, nutri5d];
+
 export function findProject(id: string | undefined) {
-  return [...projects, resonanceDigital].find(project => project.id === (id === 'somatic-mosaicism-research' ? 'somatic-mosaicism' : id))
+  // Keep existing bookmarks usable while retiring the old project content.
+  const currentId = id === 'somatic-mosaicism' || id === 'somatic-mosaicism-research' ? 'kernelx'
+    : id === 'void-runner' ? 'last-signal' : id;
+  return [...projects, ...realWorldProjects].find(project => project.id === currentId)
     ?? (id === 'local-llm-experiments' ? localModels : undefined);
 }
 

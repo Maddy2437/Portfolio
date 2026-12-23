@@ -20,7 +20,7 @@ export const skillTracks: SkillTrackData[] = [
       { name: 'JavaScript', logo: 'javascript' }, { name: 'TypeScript', logo: 'typescript' },
       { name: 'SQL' }, { name: 'Data Structures and Algorithms' },
       { name: 'Object-Oriented Programming' }, { name: 'Computer Networks' },
-      { name: 'Computer Architecture' },
+      { name: 'Computer Architecture' }, { name: 'Operating Systems' }, { name: 'Database Management Systems' },
     ],
   },
   {
@@ -28,10 +28,10 @@ export const skillTracks: SkillTrackData[] = [
     skills: [
       { name: 'React', logo: 'react' }, { name: 'Vite', logo: 'vitejs' },
       { name: 'Tailwind CSS', logo: 'tailwindcss' }, { name: 'Node.js', logo: 'nodejs' },
-      { name: 'Express.js', logo: 'express' }, { name: 'MongoDB', logo: 'mongodb' },
+      { name: 'Express.js', logo: 'express' }, { name: 'Prisma ORM' },
       { name: 'REST APIs' },
       { name: 'MySQL', logo: 'mysql' }, { name: 'PostgreSQL', logo: 'postgresql' },
-      { name: 'SQLite', logo: 'sqlite' }, { name: 'LocalStorage' },
+      { name: 'LocalStorage' }, { name: 'React Router' }, { name: 'EmailJS' }, { name: 'Cloudinary' },
     ],
   },
   {
@@ -40,7 +40,7 @@ export const skillTracks: SkillTrackData[] = [
       { name: 'Docker', logo: 'docker' }, { name: 'Git', logo: 'git' },
       { name: 'GitHub', logo: 'github' }, { name: 'Linux', logo: 'linux' },
       { name: 'VS Code', logo: 'vscode' }, { name: 'Postman', logo: 'postman' },
-      { name: 'WSL' }, { name: 'Figma', logo: 'figma' },
+      { name: 'Vercel' }, { name: 'CMake' }, { name: 'GoogleTest' }, { name: 'Playwright' }, { name: 'Vitest' },
       { name: 'HTML', logo: 'html5' }, { name: 'CSS', logo: 'css3' }, { name: 'Framer Motion' },
     ],
   },
@@ -51,8 +51,8 @@ export const skillTracks: SkillTrackData[] = [
       { name: 'NumPy', logo: 'numpy' }, { name: 'Matplotlib', logo: 'matplotlib' },
       { name: 'LLMs' },
       { name: 'Data Analysis' }, { name: 'Time-Series Forecasting' },
-      { name: 'Machine Learning' }, { name: 'Generative AI' },
-      { name: 'Operating Systems' }, { name: 'Database Management Systems' },
+      { name: 'Machine Learning' }, { name: 'XGBoost' },
+      { name: 'WebAssembly' }, { name: 'Emscripten' }, { name: 'Phaser 3' }, { name: 'Zustand' },
     ],
   },
 ];

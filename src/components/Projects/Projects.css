@@ -21,6 +21,8 @@
 .showcase-copy p { line-height: 1.45; color: #c0c9c6; font-size: clamp(.88rem, 1.08vw, 1.12rem); }
 .showcase-icon { display: grid; place-items: center; height: 3rem; min-width: 3rem; padding-inline: .4rem; border: 1px solid #458d77; background: #112821; border-radius: .9rem; color: #88ffdb; font-weight: 700; font-size: 1.55rem; }
 .card--blood .showcase-icon { color: #ff637a; }
+/* The Nutri5D mark is the original package logo in the repository's screenshot. */
+.nutri5d-logo { width: 37px; height: 37px; object-fit: none; object-position: -22px -25px; border-radius: 10px; }
 .project-stack { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .15rem 0; }
 .project-stack li { border: 1px solid #305a4e; background: #0c241e; border-radius: 2rem; padding: .23rem .64rem; font-size: .78rem; line-height: 1.3; }
 .showcase-links { display: flex; flex-wrap: wrap; gap: .45rem .95rem; padding-top: .45rem; }
@@ -55,6 +57,7 @@
 .real-world-projects h2 em { color: #32d99c; font-style: normal; }
 .real-world-projects .showcase-card { min-height: clamp(19rem, 24vw, 25rem); }
 .real-world-projects .showcase-copy p { max-width: 29ch; }
+.real-world-projects .showcase-card + .showcase-card { margin-top: clamp(1rem, 1.7vw, 2rem); }
 
 .showcase-grid { position: relative; }
 .showcase-orbit-trigger {

@@ -1,6 +1,6 @@
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { ParticleName } from './ParticleName';
-import type { OpenPanel } from '../../config/portfolio';
+import { university, branch, type OpenPanel } from '../../config/portfolio';
 import { Button } from '../UI/Button';
 import { SocialLinks } from '../UI/SocialLinks';
 
@@ -25,7 +25,7 @@ export function HeroContent({ openPanel }: { openPanel: OpenPanel }) {
           <span>Developer</span> <span>Problem Solver</span> <span>Tech Enthusiast</span>
         </p>
         <p className="hero-intro hero-reveal">
-          I’m a computer science student at BITS Pilani, Goa Campus. I build software and explore how systems and machine learning work under the hood.
+          I’m a {branch} student at {university}. I build software and explore how systems and machine learning work under the hood.
         </p>
         <div className="hero-actions">
           <div className="hero-reveal"><Button variant="primary" opensDialog={false} onClick={event => openPanel('Projects', event.currentTarget)}>

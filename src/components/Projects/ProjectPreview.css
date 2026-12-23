@@ -1,4 +1,7 @@
 .project-preview { position: relative; overflow: hidden; min-width: 0; border: 1px solid #40b99b; border-radius: 1.5rem; background: #091116; color: #effaf7; container-type: inline-size; }
+.project-preview-image { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top left; }
+.detail-figure .project-preview:has(.project-preview-image) { aspect-ratio: auto; }
+.detail-figure .project-preview-image { height: auto; }
 .preview-dashboard { height: 100%; padding: 3.5cqw; font-size: clamp(.5rem, 2.65cqw, 1rem); }
 .preview-dashboard header { padding: 0 0 3cqw; border-bottom: 1px solid #17272c; font-weight: 700; }
 .preview-dashboard header span { color: #00e6a0; }

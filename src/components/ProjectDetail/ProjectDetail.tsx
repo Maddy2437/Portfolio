@@ -10,7 +10,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
   return <main className={`project-detail detail--${project.visual}`}>
     <div className="project-detail-inner">
-      <a className="detail-back" href={project.visual === 'resonance' ? '#real-world-projects' : '#projects'}>← Back to projects</a>
+      <a className="detail-back" href={project.visual === 'resonance' || project.visual === 'nutri5d' ? '#real-world-projects' : '#projects'}>← Back to projects</a>
       <header className="detail-heading">
         <p className="showcase-kicker">{project.category}</p>
         <h1>{project.title}</h1>
@@ -20,7 +20,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       </header>
       <figure className="detail-figure">
         <ProjectPreview project={project} />
-        <figcaption>Illustrative project preview</figcaption>
+        <figcaption>{project.screenshot ? `Actual ${project.title} project screenshot` : 'Illustrative project preview'}</figcaption>
       </figure>
       <div className="detail-study">
         {project.caseStudy.map(([heading, copy]) => <section key={heading}><h2>{heading}</h2><p>{copy}</p></section>)}

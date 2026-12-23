@@ -34,11 +34,6 @@ const actions: Partial<Record<Project['visual'], Action[]>> = {
     ['View Code', 'github', [304, 288, 161, 47]],
     ['Company Site', 'demo', [483, 288, 178, 47]],
   ],
-  runner: [
-    ['Play Game', 'demo', [102, 311, 179, 47]],
-    ['View Code', 'github', [298, 311, 168, 47]],
-    ['Game Design', undefined, [483, 311, 179, 47]],
-  ],
 };
 
 function position([x, y, width, height]: Bounds): CSSProperties {

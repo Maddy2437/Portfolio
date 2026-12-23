@@ -7,10 +7,10 @@ const groups = [
     title: 'Academic Achievements',
     entries: [
       ['JEE Main', 'Percentile: 98.92%'],
-      ['MHT-CET', 'Percentile: 100.00%'],
+      ['MHT-CET 2024', '100 percentile'],
       ['Class XII', 'Percentage: 97.60%'],
       ['Class X', 'Percentage: 98.20%'],
-      ['MHT-CET Rank', 'All India Rank: 11'],
+      ['MHT-CET Rank', '11th rank across Maharashtra'],
     ],
   },
   {
@@ -18,8 +18,11 @@ const groups = [
     entries: [['₹2,00,000 Cash Prize', 'Awarded by my coaching institute for my performance in MHT-CET.']],
   },
   {
-    title: 'Leadership & Initiatives',
-    entries: [['Founder & Coordinator — BGCS', 'Founded the BITS Goa Cubing Society (BGCS) to build a vibrant speedcubing community on campus.']],
+    title: 'Experience & Leadership',
+    entries: [
+      ['Full-Stack Development Intern — Resonance Digital LLP', 'May–July 2026 (2 months). Built responsive service pages, reusable layouts and navigation with React, TypeScript, React Router and Tailwind CSS; integrated validated EmailJS forms and responsive Cloudinary media; deployed using Git and Vercel.'],
+      ['Founder & Chief Coordinator — BGCS', 'Founded the BITS Goa Cubing Society (BGCS) in October 2026, built a community of 100+ interested members, formed the team and coordinated administration, finance and logistics. Planning Cubestorm, the flagship speedcubing event.'],
+    ],
   },
 ] as const;
 
@@ -48,7 +51,7 @@ export function Achievements() {
       <div className="achievement-panels">
         {groups.map(({ title, entries }, index) => (
           <motion.article key={title} className="achievement-panel" {...cardAnimation} custom={index}>
-            <h3>{title}</h3>
+            <h3 className={title === 'Experience & Leadership' ? 'achievement-subheading' : undefined}>{title}</h3>
             <ul>
               {entries.map(([label, detail]) => (
                 <li key={label}>

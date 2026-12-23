@@ -1,10 +1,10 @@
 import { workUrl } from '../../config/portfolio';
 import { ProjectPreview } from './ProjectPreview';
-import { projects, resonanceDigital, type Project } from './projects';
+import { projects, realWorldProjects, type Project } from './projects';
 import { useProjectEntrance } from './useProjectEntrance';
 import './Projects.css';
 
-const marks = { blood: '♢', dsa: '‹/›', research: '⟡', runner: '▣', local: '⌘', resonance: '◇' };
+const marks = { blood: '♢', dsa: '‹/›', kernelx: '⟡', 'last-signal': '▣', local: '⌘', resonance: '◇', nutri5d: '◇' };
 
 export function ProjectLinks({ project }: { project: Project }) {
   return <>
@@ -39,7 +39,7 @@ export function Projects() {
       </div>
       <section id="real-world-projects" className="real-world-projects" aria-labelledby="real-world-title" ref={resonance}>
         <h2 id="real-world-title">Real-World <em>Projects.</em></h2>
-        <ProjectCard project={resonanceDigital} />
+        {realWorldProjects.map(project => <ProjectCard key={project.id} project={project} />)}
       </section>
     </div>
   </section>;
@@ -49,7 +49,9 @@ function ProjectCard({ project }: { project: Project }) {
   const href = '#projects/' + project.id;
   return <article className={`showcase-card card--${project.visual}`}>
     <div className="showcase-copy">
-      <span className="showcase-icon" aria-hidden="true">{marks[project.visual]}</span>
+      <span className="showcase-icon" aria-hidden="true">{project.visual === 'nutri5d'
+        ? <img className="nutri5d-logo" src={import.meta.env.BASE_URL + 'images/project-showcases/' + project.screenshot} alt="" />
+        : marks[project.visual]}</span>
       <h3>{project.title}</h3>
       <p>{project.description}</p>
       <ProjectStack project={project} />

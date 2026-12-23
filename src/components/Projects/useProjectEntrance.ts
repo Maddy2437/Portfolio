@@ -43,7 +43,7 @@ export function useProjectEntrance<T extends HTMLElement>(entrance: Entrance) {
     const featured = entrance === 'featured';
     const trigger = root.querySelector(featured ? '.showcase-orbit-trigger' : 'h2');
     const targets = Array.from(root.querySelectorAll<HTMLElement>(featured ? '.showcase-card' : '.showcase-art'));
-    if (!trigger || targets.length !== (featured ? 4 : 1)) return;
+    if (!trigger || (featured ? targets.length !== 4 : targets.length === 0)) return;
 
     const controls: AnimationPlaybackControls[] = [];
     let active = true;
@@ -99,19 +99,20 @@ export function useProjectEntrance<T extends HTMLElement>(entrance: Entrance) {
           if (active) target.style.removeProperty('z-index');
         }));
       } else {
-        const [screen] = targets;
         const offset = window.innerWidth <= 650 ? 24 : 70;
         const initial = `translate3d(${offset}px, 18px, 0) scale(.42)`;
-        screen.style.transform = initial;
-        screen.style.opacity = '0';
         root.dataset.projectEntrance = 'playing';
-        const reveal = animate(screen, {
-          transform: [initial, 'translate3d(0, 0, 0) scale(1)'],
-          opacity: [0, 1],
-          filter: ['drop-shadow(0 0 17px #00e6a05e)', 'drop-shadow(0 0 0px #00e6a000)'],
-        }, { delay: .5, duration: .58, ease: arrivalEase });
-        controls.push(reveal);
-        await reveal;
+        await Promise.all(targets.map(async screen => {
+          screen.style.transform = initial;
+          screen.style.opacity = '0';
+          const reveal = animate(screen, {
+            transform: [initial, 'translate3d(0, 0, 0) scale(1)'],
+            opacity: [0, 1],
+            filter: ['drop-shadow(0 0 17px #00e6a05e)', 'drop-shadow(0 0 0px #00e6a000)'],
+          }, { delay: .5, duration: .58, ease: arrivalEase });
+          controls.push(reveal);
+          await reveal;
+        }));
       }
     }
 

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { contactEmail, linkedInProfile, links } from '../../config/portfolio';
+import { contactUrl, phoneUrl, linkedInProfile, links } from '../../config/portfolio';
 import { ContactIcon, type ContactIconName } from '../Contact/ContactIcon';
 import './Footer.css';
 
@@ -11,10 +11,11 @@ const sections = [
 
 const profiles: { label: string; icon: ContactIconName; href: string }[] = [
   { label: 'GitHub', icon: 'github', href: links.github },
-  { label: 'LinkedIn', icon: 'linkedin', href: linkedInProfile },
+  { label: 'LinkedIn', icon: 'linkedin', href: links.linkedIn ?? linkedInProfile },
   { label: 'LeetCode', icon: 'leetcode', href: 'https://leetcode.com/u/Maddy2437' },
   { label: 'Codeforces', icon: 'codeforces', href: 'https://codeforces.com/profile/Maddy2437' },
-  { label: 'Email', icon: 'email', href: 'mailto:' + contactEmail },
+  { label: 'Email', icon: 'email', href: contactUrl },
+  { label: 'Phone', icon: 'phone', href: phoneUrl },
 ];
 
 export function Footer({ onNavigate }: { onNavigate: (section: string) => void }) {
@@ -46,8 +47,8 @@ export function Footer({ onNavigate }: { onNavigate: (section: string) => void }
           <ul className="footer-socials" aria-label="Social and contact links">
             {profiles.map(({ label, icon, href }) => (
               <li key={label}>
-                <a href={href} aria-label={label} target={icon === 'email' ? undefined : '_blank'}
-                  rel={icon === 'email' ? undefined : 'noopener noreferrer'}><ContactIcon name={icon} /></a>
+                <a href={href} aria-label={label} target={href.startsWith('https://') ? '_blank' : undefined}
+                  rel={href.startsWith('https://') ? 'noopener noreferrer' : undefined}><ContactIcon name={icon} /></a>
               </li>
             ))}
           </ul>
