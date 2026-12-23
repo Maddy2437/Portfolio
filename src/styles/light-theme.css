@@ -1,0 +1,198 @@
+/*
+ * The dark styles remain the source of truth. These overrides apply only when
+ * light is explicitly selected. Palette roles match the owner's nine colors.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --light-bg: #F7FAF8;
+  --light-card: #FFFFFF;
+  --light-secondary: #EDF4F0;
+  --light-text: #10251C;
+  --light-muted: #52665B;
+  --light-accent: #059669;
+  --light-accent-hover: #047857;
+  --light-border: #DCE8E0;
+  --light-highlight: #D1FAE5;
+  --light-shadow: 0 6px 22px color-mix(in srgb, var(--light-text) 7%, transparent);
+  --light-ring: 0 0 0 3px var(--light-highlight);
+  --space: var(--light-bg);
+  --white: var(--light-text);
+  /* The darker emerald has 4.9–5.5:1 contrast on the light surfaces. */
+  --emerald: var(--light-accent-hover);
+  --line: var(--light-border);
+}
+
+/* Navbar and common controls */
+:root[data-theme="light"] .portfolio-navbar { background: var(--light-card); color: var(--light-text); box-shadow: 0 1px 0 var(--light-border); }
+:root[data-theme="light"] .portfolio-navbar::before,
+:root[data-theme="light"] .portfolio-navbar::after { background: var(--light-border); }
+:root[data-theme="light"] .nav-home:hover,
+:root[data-theme="light"] .nav-home:focus-visible,
+:root[data-theme="light"] .nav-item:hover,
+:root[data-theme="light"] .nav-item:focus-visible { color: var(--light-accent-hover); }
+:root[data-theme="light"] .nav-item::after { background: var(--light-accent); box-shadow: none; }
+:root[data-theme="light"] .nav-item--contact[aria-current] { color: var(--light-accent-hover); border-color: var(--light-accent); background: var(--light-highlight); box-shadow: none; }
+:root[data-theme="light"] .theme-toggle { background: var(--light-secondary); border-color: var(--light-border); color: var(--light-accent-hover); }
+:root[data-theme="light"] .theme-toggle:hover { background: var(--light-highlight); border-color: var(--light-accent); }
+@media (max-width: 900px) {
+  :root[data-theme="light"] .nav-panel { background: var(--light-card); box-shadow: var(--light-shadow); }
+}
+
+/* Hero, including the static fallback and the existing particle canvas. */
+:root[data-theme="light"] .hero { background: radial-gradient(ellipse at 75% 75%, var(--light-secondary), transparent 65%), var(--light-bg); }
+:root[data-theme="light"] .particle-name { color: var(--light-text); text-shadow: none; }
+:root[data-theme="light"] .particle-name-text span { color: var(--light-accent-hover); text-shadow: none; }
+:root[data-theme="light"] .particle-name[data-animated="true"] canvas { filter: none; }
+:root[data-theme="light"] .hero-identity { color: var(--light-text); }
+:root[data-theme="light"] .hero-identity span + span::before { background: var(--light-accent); }
+:root[data-theme="light"] .hero-intro,
+:root[data-theme="light"] .hero-socials .social-link { color: var(--light-muted); }
+:root[data-theme="light"] .hero-socials .social-divider,
+:root[data-theme="light"] .social-divider { background: var(--light-border); }
+:root[data-theme="light"] .social-link span { text-decoration-color: var(--light-accent); }
+:root[data-theme="light"] .button--primary,
+:root[data-theme="light"] .contact-cta { background: var(--light-accent-hover); color: var(--light-card); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .button--primary:hover,
+:root[data-theme="light"] .contact-cta:hover:not(:disabled) { background: var(--light-highlight); color: var(--light-accent-hover); box-shadow: var(--light-ring); filter: none; }
+:root[data-theme="light"] .button--secondary { background: var(--light-card); border-color: var(--light-accent); color: var(--light-accent-hover); }
+:root[data-theme="light"] .button--secondary:hover { background: var(--light-highlight); border-color: var(--light-accent-hover); }
+
+/* About and the existing orbit decorations */
+:root[data-theme="light"] .about-projects-flow::before,
+:root[data-theme="light"] .about-projects-flow::after { border-color: var(--light-border); box-shadow: none; }
+:root[data-theme="light"] .about-portrait { box-shadow: var(--light-shadow); }
+
+/* Projects, real-world projects and case studies. Media retains original colors. */
+:root[data-theme="light"] .project-showcase,
+:root[data-theme="light"] .project-detail { --project-accent: var(--light-accent-hover); }
+:root[data-theme="light"] .project-showcase { color: var(--light-text); }
+:root[data-theme="light"] .showcase-heading em,
+:root[data-theme="light"] .real-world-projects h2 em { color: var(--light-accent); }
+:root[data-theme="light"] .showcase-heading p:not(.showcase-kicker),
+:root[data-theme="light"] .showcase-copy p,
+:root[data-theme="light"] .showcase-links a + a { color: var(--light-muted); }
+:root[data-theme="light"] .showcase-all { background: var(--light-card); border-color: var(--light-accent); color: var(--light-accent-hover); }
+:root[data-theme="light"] .showcase-card { border-color: var(--light-border); background: var(--light-card); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .showcase-card:hover,
+:root[data-theme="light"] .showcase-card:focus-within { border-color: var(--light-accent); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .showcase-icon,
+:root[data-theme="light"] .card--blood .showcase-icon,
+:root[data-theme="light"] .showcase-arrow { color: var(--light-accent-hover); border-color: var(--light-border); background: var(--light-highlight); }
+:root[data-theme="light"] .project-stack li { color: var(--light-text); border-color: var(--light-border); background: var(--light-secondary); }
+:root[data-theme="light"] .showcase-all:hover,
+:root[data-theme="light"] .showcase-links a:hover { color: var(--light-accent-hover); background: var(--light-highlight); }
+:root[data-theme="light"] .real-world-projects { border-color: var(--light-border); }
+:root[data-theme="light"] .project-preview { border-color: var(--light-border); box-shadow: var(--light-shadow); background: var(--light-secondary); color: var(--light-text); }
+:root[data-theme="light"] .preview-dashboard header,
+:root[data-theme="light"] .preview-resonance header { border-color: var(--light-border); }
+:root[data-theme="light"] .preview-dashboard header span,
+:root[data-theme="light"] .preview--blood header span,
+:root[data-theme="light"] .preview-resonance em,
+:root[data-theme="light"] .preview-progress span::before { color: var(--light-accent-hover); }
+:root[data-theme="light"] .preview-dashboard aside,
+:root[data-theme="light"] .preview-resonance p { color: var(--light-muted); }
+:root[data-theme="light"] .preview-dashboard aside b,
+:root[data-theme="light"] .preview-metrics span { color: var(--light-text); background: var(--light-highlight); }
+:root[data-theme="light"] .preview-widget { background: var(--light-card); border-color: var(--light-border); }
+:root[data-theme="light"] .preview-chart { background: repeating-linear-gradient(0deg, var(--light-border) 0 1px, transparent 1px 24%); }
+:root[data-theme="light"] .preview-chart i { background: var(--light-muted); }
+:root[data-theme="light"] .preview-chart i + i { background: var(--light-accent); }
+:root[data-theme="light"] .preview-progress b { background: radial-gradient(circle, var(--light-card) 55%, transparent 56%), conic-gradient(var(--light-accent) 72%, var(--light-border) 0); }
+:root[data-theme="light"] .preview-resonance,
+:root[data-theme="light"] .preview-research { background: var(--light-secondary); color: var(--light-text); }
+:root[data-theme="light"] .project-detail,
+:root[data-theme="light"] .project-artwork { background: var(--light-bg); color: var(--light-text); }
+:root[data-theme="light"] .detail-study { border-color: var(--light-border); }
+:root[data-theme="light"] .detail-heading p:not(.showcase-kicker),
+:root[data-theme="light"] .detail-study p,
+:root[data-theme="light"] .detail-figure figcaption { color: var(--light-muted); }
+:root[data-theme="light"] .artwork-hotspot[href]:hover { background: color-mix(in srgb, var(--light-highlight) 20%, transparent); }
+:root[data-theme="light"] .artwork-hotspot[href]:focus-visible { outline-color: var(--light-accent); }
+
+/* Skills: restore the authentic dark GitHub/Express logos on white. */
+:root[data-theme="light"] .technical-skills { color: var(--light-text); background: var(--light-secondary); }
+:root[data-theme="light"] .skills-kicker,
+:root[data-theme="light"] .technical-skills-heading > p:last-child { color: var(--light-muted); }
+:root[data-theme="light"] .skills-kicker span,
+:root[data-theme="light"] .technical-skills-heading em { color: var(--light-accent-hover); }
+:root[data-theme="light"] .skill-track { background: var(--light-card); border-color: var(--light-border); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .skill-item:hover { color: var(--light-accent-hover); text-shadow: none; }
+:root[data-theme="light"] .skill-logo--github,
+:root[data-theme="light"] .skill-logo--express { filter: none; }
+:root[data-theme="light"] .skill-track-arrow { color: var(--light-accent); }
+:root[data-theme="light"] .skill-controls button { background: var(--light-card); border-color: var(--light-accent); color: var(--light-accent-hover); }
+:root[data-theme="light"] .skill-controls button:hover { background: var(--light-highlight); border-color: var(--light-accent-hover); color: var(--light-accent-hover); }
+
+/* Achievements and professional experience */
+:root[data-theme="light"] .achievements { --award-accent: var(--light-accent-hover); background: var(--light-bg); }
+:root[data-theme="light"] .achievements-heading::after,
+:root[data-theme="light"] .achievement-panel h3::before,
+:root[data-theme="light"] .achievement-panel li::before { background: var(--light-accent); }
+:root[data-theme="light"] .achievements-kicker,
+:root[data-theme="light"] .achievements-intro,
+:root[data-theme="light"] .achievement-panel li p { color: var(--light-muted); }
+:root[data-theme="light"] .achievement-panel { background: var(--light-card); border-color: var(--light-border); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .achievement-panel h3,
+:root[data-theme="light"] .achievement-panel li + li { border-color: var(--light-border); }
+
+/* Interests and hobbies */
+:root[data-theme="light"] .hobbies { background: var(--light-secondary); }
+:root[data-theme="light"] .hobbies-heading p:last-child,
+:root[data-theme="light"] .hobby-card p { color: var(--light-muted); }
+:root[data-theme="light"] .hobby-card { border-color: var(--light-border); background: var(--light-card); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .hobby-card:hover { border-color: var(--light-accent); background: var(--light-card); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .hobby-connections { stroke: var(--light-accent); opacity: .5; }
+
+/* Contact: preserve every field, icon, animation and submission state. */
+:root[data-theme="light"] .contact-section { --contact-accent: var(--light-accent-hover); --contact-border: var(--light-accent); background: var(--light-bg); color: var(--light-text); }
+:root[data-theme="light"] .contact-section::before,
+:root[data-theme="light"] .contact-section::after { border-top-color: var(--light-border); box-shadow: none; }
+:root[data-theme="light"] .contact-grid-texture { background-image: linear-gradient(var(--light-border) 1px, transparent 1px), linear-gradient(90deg, var(--light-border) 1px, transparent 1px); }
+:root[data-theme="light"] .contact-lede,
+:root[data-theme="light"] .contact-profile-copy span,
+:root[data-theme="light"] .contact-panel-heading p { color: var(--light-muted); }
+:root[data-theme="light"] .contact-profiles a::after { background: linear-gradient(90deg, var(--light-border), transparent); }
+:root[data-theme="light"] .contact-icon,
+:root[data-theme="light"] .contact-icon--github { color: var(--light-accent-hover); border-color: var(--light-border); background: var(--light-highlight); box-shadow: none; }
+:root[data-theme="light"] .contact-icon > svg { filter: none; }
+:root[data-theme="light"] .contact-icon--leetcode path:first-child { stroke: var(--light-text); }
+:root[data-theme="light"] .contact-profiles a:hover .contact-icon,
+:root[data-theme="light"] .contact-profiles a:focus-visible .contact-icon { border-color: var(--light-accent); box-shadow: var(--light-ring); }
+:root[data-theme="light"] .contact-panel { border-color: var(--light-border); background: var(--light-card); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .contact-panel::before { border-color: var(--light-border); background: var(--light-secondary); box-shadow: none; }
+:root[data-theme="light"] .contact-panel::after { box-shadow: none; }
+:root[data-theme="light"] .contact-panel-heading::before,
+:root[data-theme="light"] .contact-panel-heading::after { background: radial-gradient(ellipse, var(--light-accent), transparent 72%); filter: none; }
+:root[data-theme="light"] .contact-field { background: var(--light-card); color: var(--light-accent-hover); border-color: var(--light-muted); }
+:root[data-theme="light"] .contact-field:focus-within { border-color: var(--light-accent-hover); box-shadow: var(--light-ring); }
+:root[data-theme="light"] .contact-field input,
+:root[data-theme="light"] .contact-field textarea { color: var(--light-text); }
+:root[data-theme="light"] .contact-field input::placeholder,
+:root[data-theme="light"] .contact-field textarea::placeholder { color: var(--light-muted); }
+:root[data-theme="light"] .contact-feedback { color: var(--light-text); }
+:root[data-theme="light"] .contact-feedback a,
+:root[data-theme="light"] .contact-feedback[role="status"] { color: var(--light-accent-hover); }
+:root[data-theme="light"] .contact-cta:disabled { background: var(--light-secondary); color: var(--light-muted); }
+
+/* Footer + any existing dialogs */
+:root[data-theme="light"] .portfolio-footer { --footer-emerald: var(--light-accent-hover); --footer-line: var(--light-border); background: var(--light-secondary); color: var(--light-text); }
+:root[data-theme="light"] .footer-tagline { color: var(--light-muted); }
+:root[data-theme="light"] .footer-socials { border-color: var(--light-border); }
+:root[data-theme="light"] .footer-socials a { background: var(--light-card); border-color: var(--light-border); color: var(--light-accent-hover); }
+:root[data-theme="light"] .footer-socials a:hover,
+:root[data-theme="light"] .footer-socials a:focus-visible { border-color: var(--light-accent); background: var(--light-highlight); box-shadow: none; }
+:root[data-theme="light"] .portfolio-dialog { background: var(--light-card); border-color: var(--light-border); box-shadow: var(--light-shadow); }
+:root[data-theme="light"] .portfolio-dialog::backdrop { background: color-mix(in srgb, var(--light-text) 55%, transparent); }
+:root[data-theme="light"] .panel-body p { color: var(--light-muted); }
+:root[data-theme="light"] .panel-actions > * { background: var(--light-highlight); border-color: var(--light-border); color: var(--light-accent-hover); }
+
+/* Only during an explicit switch: cross-fade colors, not layouts or animation transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-switching] :is(body, .portfolio-navbar, .nav-panel, .hero, .particle-name,
+    .about-projects-flow, .project-showcase, .showcase-card, .project-stack li,
+    .technical-skills, .skill-track, .achievements, .achievement-panel, .hobbies, .hobby-card,
+    .contact-section, .contact-panel, .contact-field, .contact-icon, .portfolio-footer,
+    .theme-toggle, .project-detail, .portfolio-dialog, .button, .contact-cta) {
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+}

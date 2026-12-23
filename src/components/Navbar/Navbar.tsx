@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { navigation, type OpenPanel, type PortfolioPanel } from '../../config/portfolio';
+import { ThemeToggle } from './ThemeToggle';
 import './Navbar.css';
 
 export function Navbar({ openPanel, activePanel }: { openPanel: OpenPanel; activePanel: PortfolioPanel }) {
@@ -37,6 +38,7 @@ export function Navbar({ openPanel, activePanel }: { openPanel: OpenPanel; activ
       <a href="#intro" className="nav-home" aria-label="Madhav Soni home" onClick={dismiss}>
         Madhav Soni
       </a>
+      <ThemeToggle />
       <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
         aria-expanded={menuOpen} aria-controls="navigation" ref={toggleRef}
         onClick={() => setMenuOpen(!menuOpen)}>

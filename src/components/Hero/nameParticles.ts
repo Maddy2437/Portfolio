@@ -49,6 +49,8 @@ export function createNameParticles(
   let assembled = false;
   let visible = true;
   let disposed = false;
+  let lightTheme = false;
+  let palette: readonly string[] = nameColors;
 
   function paint() {
     if (!context) return;
@@ -57,6 +59,17 @@ export function createNameParticles(
     context.resetTransform();
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.restore();
+    // Read light-mode tokens only on a theme change; keep the dark particle palette and timing intact.
+    const nextLightTheme = document.documentElement.dataset.theme === 'light';
+    if (nextLightTheme !== lightTheme) {
+      lightTheme = nextLightTheme;
+      if (lightTheme) {
+        const tokens = getComputedStyle(document.documentElement);
+        palette = [tokens.getPropertyValue('--light-text').trim(), tokens.getPropertyValue('--light-accent-hover').trim()];
+      } else {
+        palette = nameColors;
+      }
+    }
     const lit = Math.min(1, elapsed / .34);
     const drift = Math.min(1, elapsed / assemblySeconds);
     const opening = elapsed < assemblySeconds;
@@ -64,7 +77,7 @@ export function createNameParticles(
     const regrouping = elapsed >= cycleSeconds && cycleTime < reassemblyStart + reassemblySeconds + .37;
 
     groups.forEach((particles, index) => {
-      context.fillStyle = nameColors[Math.floor(index / 2)];
+      context.fillStyle = palette[Math.floor(index / 2)];
       context.globalAlpha = lit * (index % 2 === 0 ? .95 : .57);
       const size = spacing * (index % 2 === 0 ? .78 : .58);
       const radius = size / 2;

@@ -88,3 +88,25 @@
   box-shadow: inset 0 0 .8rem #00efb61c, 0 0 1rem #00efb624;
 }
 .nav-item--contact[aria-current]::after { display: none; }
+
+/* The toggle occupies the existing right-side navbar gutter, independent of the nav links. */
+.theme-toggle {
+  position: absolute;
+  right: max(8px, calc(3.4% - 22px));
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--white);
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+.theme-toggle svg { width: 21px; height: 21px; }
+.theme-toggle:hover { color: var(--emerald); border-color: var(--emerald); }
+@media (max-width: 900px) {
+  .theme-toggle { right: calc(var(--gutter) + 44px + .45rem); }
+}
