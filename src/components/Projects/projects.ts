@@ -14,12 +14,13 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'blood-bank-ai', title: 'Blood Bank AI', category: 'Forecasting & analytics', visual: 'blood',
-    description: 'Demand and supply forecasting and inventory analytics for blood banks using machine learning.',
+    id: 'blood-bank-ai', title: 'Blood Bank AI', category: 'Data science for healthcare', visual: 'blood',
+    description: 'Machine-learning supply forecasts, statistical demand projections and inventory analytics for blood-bank planning.',
     stack: ['Python', 'Machine Learning', 'Time Series'],
     github: 'https://github.com/Maddy2437/Blood-Bank-AI',
     demo: 'https://blood-bank-ai-livid.vercel.app/',
     showcase: 'blood-bank-ai.webp',
+    screenshot: 'blood-bank-forecast.webp',
     caseStudy: [
       ['The problem', 'Blood banks need to plan around fluctuating demand and limited inventory. Knowing what is in stock today only tells part of the story.'],
       ['The approach', 'I built the project independently around a forecasting workflow. Demand, supply and current inventory are presented together so users can compare the signals when planning stock.'],
@@ -32,6 +33,7 @@ export const projects: Project[] = [
     github: 'https://github.com/Maddy2437/DSA_SHEET',
     demo: 'https://dsasheet-six.vercel.app/',
     showcase: 'dsa-revision-platform.webp',
+    screenshot: 'dsa-tracker-dashboard.webp',
     caseStudy: [
       ['The problem', 'A solved problem can still need review. A single completion checkbox makes that distinction hard to track.'],
       ['The approach', 'The platform organizes 455 problems across 18 topics and keeps solving status separate from revision flags and bookmarks. It stores progress locally and offers export and import so users can keep or transfer their progress.'],
@@ -74,6 +76,7 @@ export const resonanceDigital: Project = {
   github: 'https://github.com/Maddy2437/Resonance_website',
   demo: 'https://resonancedigital.in/',
   showcase: 'resonance-digital.webp',
+  screenshot: 'resonance-contact.webp',
   caseStudy: [
     ['The goal', 'Give visitors a clear place to learn what Resonance Digital offers and explore its work.'],
     ['Internship work', 'Developed responsive service pages, reusable layouts and navigation with React, TypeScript, React Router and Tailwind CSS (May–July 2026).'],
