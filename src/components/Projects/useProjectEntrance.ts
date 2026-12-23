@@ -101,6 +101,8 @@ export function useProjectEntrance<T extends HTMLElement>(entrance: Entrance) {
       } else {
         const offset = window.innerWidth <= 650 ? 24 : 70;
         const initial = `translate3d(${offset}px, 18px, 0) scale(.42)`;
+        // The light-only palette supplies the entrance glow; dark retains the original color.
+        const glow = getComputedStyle(root).getPropertyValue('--light-accent').trim() || '#00e6a0';
         root.dataset.projectEntrance = 'playing';
         await Promise.all(targets.map(async screen => {
           screen.style.transform = initial;
@@ -108,7 +110,7 @@ export function useProjectEntrance<T extends HTMLElement>(entrance: Entrance) {
           const reveal = animate(screen, {
             transform: [initial, 'translate3d(0, 0, 0) scale(1)'],
             opacity: [0, 1],
-            filter: ['drop-shadow(0 0 17px #00e6a05e)', 'drop-shadow(0 0 0px #00e6a000)'],
+            filter: [`drop-shadow(0 0 17px ${glow}5e)`, `drop-shadow(0 0 0px ${glow}00)`],
           }, { delay: .5, duration: .58, ease: arrivalEase });
           controls.push(reveal);
           await reveal;
